@@ -1,0 +1,1957 @@
+Analysis of sampling launchservicesd (pid 665) every 1 millisecond
+Process:         launchservicesd [665]
+Path:            /System/Library/CoreServices/launchservicesd
+Identifier:      launchservicesd
+Version:         1517.1.12
+Code Type:       ARM64E
+Platform:        macOS
+Parent Process:  launchd [1]
+Target Type:     live task
+
+Date/Time:       2026-11-24 8:02:32.921 PM +0000
+Launch Time:     2026-11-19 9:31:27.130 AM +0000
+OS Version:      macOS 27.2.1 (26B131)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         24.7M
+Physical footprint (peak):  53.6M
+Idle exit:                  untracked
+----
+
+Call graph:
+    2120 Thread_1: Main Thread   DispatchQueue_<multiple>
+    + 2120 _dispatch_sig_thread  (in libdispatch.dylib) + 52
+    +   2120 __sigsuspend_nocancel  (in libsystem_kernel.dylib) + 8
+    2120 Thread_2
+    + 2118 start_wqthread  (in libsystem_pthread.dylib) + 8
+    + ! 2085 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    + ! 17 _pthread_wqthread  (in libsystem_pthread.dylib) + 232
+    + ! : 17 _dispatch_worker_thread2  (in libdispatch.dylib) + 184
+    + ! :   17 _dispatch_root_queue_drain  (in libdispatch.dylib) + 360
+    + ! :     17 _dispatch_queue_override_invoke  (in libdispatch.dylib) + 848
+    + ! :       17 _dispatch_queue_override_invoke.cold.3  (in libdispatch.dylib) + 32
+    + ! :         17 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + ! :           17 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    + ! :             16 ???  (in launchservicesd)  load address
+    + ! :             | 16 xpc_connection_send_notification  (in libxpc.dylib) + 64
+    + ! :             |   16 _xpc_connection_pack_message  (in libxpc.dylib) + 128
+    + ! :             |     8 _xpc_serializer_pack  (in libxpc.dylib) + 732
+    + ! :             |     + 8 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    + ! :             |     +   8 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + ! :             |     +     8 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 316
+    + ! :             |     +       8 _xpc_array_serialize  (in libxpc.dylib) + 404
+    + ! :             |     +         8 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    + ! :             |     +           8 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + ! :             |     +             7 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 316
+    + ! :             |     +             ! 6 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    + ! :             |     +             ! : 6 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + ! :             |     +             ! :   3 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 316
+    + ! :             |     +             ! :   | 1 _xpc_array_serialize  (in libxpc.dylib) + 404
+    + ! :             |     +             ! :   | + 1 _xpc_string_serialize  (in libxpc.dylib) + 88
+    + ! :             |     +             ! :   | +   1 _platform_memmove  (in libsystem_platform.dylib) + 444
+    + ! :             |     +             ! :   | 1 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    + ! :             |     +             ! :   | + 1 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + ! :             |     +             ! :   | +   1 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 316
+    + ! :             |     +             ! :   | +     1 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    + ! :             |     +             ! :   | +       1 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + ! :             |     +             ! :   | +         1 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 316
+    + ! :             |     +             ! :   | +           1 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    + ! :             |     +             ! :   | +             1 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + ! :             |     +             ! :   | +               1 _platform_strlen  (in libsystem_platform.dylib) + 64
+    + ! :             |     +             ! :   | 1 _xpc_string_serialize  (in libxpc.dylib) + 88
+    + ! :             |     +             ! :   |   1 ???  (in <unknown binary>)
+    + ! :             |     +             ! :   2 _platform_strlen  (in libsystem_platform.dylib) + 48,52  [,]
+    + ! :             |     +             ! :   1 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 80
+    + ! :             |     +             ! :     1 _platform_memmove  (in libsystem_platform.dylib) + 420
+    + ! :             |     +             ! 1 _xpc_dictionary_serialize  (in libxpc.dylib) + 124
+    + ! :             |     +             !   1 _platform_memmove  (in libsystem_platform.dylib) + 436
+    + ! :             |     +             1 _platform_strlen  (in libsystem_platform.dylib) + 52
+    + ! :             |     5 _xpc_serializer_pack  (in libxpc.dylib) + 116
+    + ! :             |     + 5 _xpc_is_cyclic  (in libxpc.dylib) + 88
+    + ! :             |     +   5 _xpc_collection_apply_f  (in libxpc.dylib) + 268
+    + ! :             |     +     5 xpc_dictionary_apply  (in libxpc.dylib) + 132
+    + ! :             |     +       5 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + ! :             |     +         5 _xpc_dictionary_apply_apply  (in libxpc.dylib) + 60
+    + ! :             |     +           5 _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+    + ! :             |     +             5 _xpc_collection_apply_f  (in libxpc.dylib) + 168
+    + ! :             |     +               5 xpc_array_apply  (in libxpc.dylib) + 100
+    + ! :             |     +                 5 _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+    + ! :             |     +                   5 _xpc_collection_apply_f  (in libxpc.dylib) + 268
+    + ! :             |     +                     5 xpc_dictionary_apply  (in libxpc.dylib) + 132
+    + ! :             |     +                       5 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + ! :             |     +                         5 _xpc_dictionary_apply_apply  (in libxpc.dylib) + 60
+    + ! :             |     +                           5 _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+    + ! :             |     +                             5 _xpc_collection_apply_f  (in libxpc.dylib) + 268
+    + ! :             |     +                               5 xpc_dictionary_apply  (in libxpc.dylib) + 132
+    + ! :             |     +                                 5 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + ! :             |     +                                   5 _xpc_dictionary_apply_apply  (in libxpc.dylib) + 60
+    + ! :             |     +                                     5 _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+    + ! :             |     +                                       3 _xpc_collection_apply_f  (in libxpc.dylib) + 168
+    + ! :             |     +                                       ! 3 xpc_array_apply  (in libxpc.dylib) + 100
+    + ! :             |     +                                       !   3 _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+    + ! :             |     +                                       !     2 _xpc_collection_apply_f  (in libxpc.dylib) + 172
+    + ! :             |     +                                       !     1 object_getClass  (in libobjc.A.dylib) + 4
+    + ! :             |     +                                       1 _xpc_collection_apply_f  (in libxpc.dylib) + 268
+    + ! :             |     +                                       ! 1 xpc_dictionary_apply  (in libxpc.dylib) + 132
+    + ! :             |     +                                       !   1 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 164
+    + ! :             |     +                                       1 object_getClass  (in libobjc.A.dylib) + 68
+    + ! :             |     3 _xpc_serializer_pack  (in libxpc.dylib) + 160
+    + ! :             |       3 _xpc_serializer_apply  (in libxpc.dylib) + 300
+    + ! :             |         3 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + ! :             |           3 _xpc_dictionary_apply_f_apply  (in libxpc.dylib) + 48
+    + ! :             |             3 xpc_array_apply_f  (in libxpc.dylib) + 72
+    + ! :             |               3 _xpc_serializer_apply  (in libxpc.dylib) + 300
+    + ! :             |                 3 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + ! :             |                   3 _xpc_dictionary_apply_f_apply  (in libxpc.dylib) + 48
+    + ! :             |                     3 _xpc_serializer_apply  (in libxpc.dylib) + 300
+    + ! :             |                       3 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + ! :             |                         3 _xpc_dictionary_apply_f_apply  (in libxpc.dylib) + 48
+    + ! :             |                           1 _platform_strlen  (in libsystem_platform.dylib) + 48
+    + ! :             |                           1 _xpc_serializer_apply  (in libxpc.dylib) + 224
+    + ! :             |                           1 xpc_array_apply_f  (in libxpc.dylib) + 72
+    + ! :             |                             1 object_getClass  (in libobjc.A.dylib) + 60
+    + ! :             1 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+    + ! :               1 _xpc_dictionary_dispose  (in libxpc.dylib) + 48
+    + ! :                 1 _xpc_dictionary_node_free  (in libxpc.dylib) + 80
+    + ! :                   1 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+    + ! :                     1 _xpc_array_dispose  (in libxpc.dylib) + 44
+    + ! :                       1 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+    + ! :                         1 _free  (in libsystem_malloc.dylib) + 72
+    + ! 16 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    + !   16 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    + !     16 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    + !       12 _dispatch_lane_invoke  (in libdispatch.dylib) + 392
+    + !       | 9 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    + !       | + 6 _dispatch_mach_invoke  (in libdispatch.dylib) + 472
+    + !       | + ! 6 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    + !       | + !   6 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 480
+    + !       | + !     6 _dispatch_client_callout4  (in libdispatch.dylib) + 16
+    + !       | + !       6 _xpc_connection_mach_event  (in libxpc.dylib) + 1140
+    + !       | + !         6 _xpc_connection_call_event_handler  (in libxpc.dylib) + 112
+    + !       | + !           6 ???  (in launchservicesd)  load address
+    + !       | + !             5 _dispatch_sync_f_slow  (in libdispatch.dylib) + 144
+    + !       | + !             : 5 __DISPATCH_WAIT_FOR_QUEUE__  (in libdispatch.dylib) + 432
+    + !       | + !             :   5 _dispatch_event_loop_wait_for_ownership  (in libdispatch.dylib) + 384
+    + !       | + !             :     5 kevent_id  (in libsystem_kernel.dylib) + 8
+    + !       | + !             1 _dispatch_sync_f_slow  (in libdispatch.dylib) + 172
+    + !       | + !               1 _dispatch_sync_invoke_and_complete_recurse  (in libdispatch.dylib) + 88
+    + !       | + !                 1 _dispatch_sync_complete_recurse  (in libdispatch.dylib) + 80
+    + !       | + !                   1 _dispatch_waiter_wake  (in libdispatch.dylib) + 88
+    + !       | + !                     1 _dispatch_event_loop_wake_owner  (in libdispatch.dylib) + 392
+    + !       | + !                       1 kevent_id  (in libsystem_kernel.dylib) + 8
+    + !       | + 3 _dispatch_mach_invoke  (in libdispatch.dylib) + 944
+    + !       | +   3 _dispatch_mach_cancel_invoke  (in libdispatch.dylib) + 128
+    + !       | +     3 _dispatch_client_callout4  (in libdispatch.dylib) + 16
+    + !       | +       3 _xpc_connection_mach_event  (in libxpc.dylib) + 512
+    + !       | +         3 _xpc_connection_call_event_handler  (in libxpc.dylib) + 112
+    + !       | +           3 ???  (in launchservicesd)  load address
+    + !       | +             3 _dispatch_mgr_queue_push  (in libdispatch.dylib) + 88
+    + !       | +               3 _dispatch_event_loop_poke  (in libdispatch.dylib) + 156
+    + !       | +                 3 _dispatch_kq_drain  (in libdispatch.dylib) + 272
+    + !       | +                   3 kevent_qos  (in libsystem_kernel.dylib) + 8
+    + !       | 3 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+    + !       |   3 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + !       |     3 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    + !       |       2 ???  (in launchservicesd)  load address
+    + !       |       ! 2 -[RBSAssertion acquireWithError:]  (in RunningBoardServices) + 168
+    + !       |       !   2 -[RBSConnection acquireAssertion:error:]  (in RunningBoardServices) + 268
+    + !       |       !     2 -[RBSXPCMessage invokeOnConnection:withReturnClass:error:]  (in RunningBoardServices) + 32
+    + !       |       !       2 -[RBSXPCMessage invokeOnConnection:withReturnCollectionClass:entryClass:error:]  (in RunningBoardServices) + 144
+    + !       |       !         2 -[RBSXPCMessage sendToConnection:error:]  (in RunningBoardServices) + 344
+    + !       |       !           2 xpc_connection_send_message_with_reply_sync  (in libxpc.dylib) + 328
+    + !       |       !             2 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 60
+    + !       |       !               2 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 548
+    + !       |       !                 2 mach_msg  (in libsystem_kernel.dylib) + 24
+    + !       |       !                   2 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480
+    + !       |       !                     2 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    + !       |       1 ???  (in launchservicesd)  load address
+    + !       |         1 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+    + !       |           1 _xpc_dictionary_dispose  (in libxpc.dylib) + 48
+    + !       |             1 _xpc_dictionary_node_free  (in libxpc.dylib) + 80
+    + !       |               1 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+    + !       |                 1 _xpc_dictionary_dispose  (in libxpc.dylib) + 48
+    + !       |                   1 _xpc_dictionary_node_free  (in libxpc.dylib) + 80
+    + !       |                     1 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+    + !       |                       1 -[OS_dispatch_data dealloc]  (in libdispatch.dylib) + 36
+    + !       |                         1 _dispatch_root_queue_poke_slow  (in libdispatch.dylib) + 312
+    + !       |                           1 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    + !       4 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    + !         4 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    + !           4 _dispatch_mach_invoke  (in libdispatch.dylib) + 472
+    + !             4 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    + !               4 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 480
+    + !                 4 _dispatch_client_callout4  (in libdispatch.dylib) + 16
+    + !                   4 _xpc_connection_mach_event  (in libxpc.dylib) + 1140
+    + !                     4 _xpc_connection_call_event_handler  (in libxpc.dylib) + 112
+    + !                       4 __37-[RBSConnection _lock_setConnection:]_block_invoke  (in RunningBoardServices) + 84
+    + !                         4 -[RBSConnection _handleMessage:]  (in RunningBoardServices) + 916
+    + !                           4 _os_activity_initiate_impl  (in libsystem_trace.dylib) + 64
+    + !                             4 __32-[RBSConnection _handleMessage:]_block_invoke.221  (in RunningBoardServices) + 180
+    + !                               4 -[RBSXPCMessage decodeArgumentCollection:withClass:atIndex:allowNil:error:]  (in RunningBoardServices) + 308
+    + !                                 4 -[RBSXPCCoder decodeObjectOfClass:forKey:]  (in RunningBoardServices) + 60
+    + !                                   4 _BSXPCDecodeObjectForKey  (in RunningBoardServices) + 148
+    + !                                     3 -[NSKeyedUnarchiver initForReadingFromData:error:]  (in Foundation) + 0
+    + !                                     1 _BSXPCDecodeObjectFromContext  (in RunningBoardServices) + 2636
+    + !                                       1 -[NSCoder decodeTopLevelObjectOfClasses:forKey:error:]  (in Foundation) + 124
+    + !                                         1 -[NSCoder __tryDecodeObjectForKey:error:decodeBlock:]  (in Foundation) + 96
+    + !                                           1 -[NSKeyedUnarchiver decodeObjectOfClasses:forKey:]  (in Foundation) + 384
+    + !                                             1 -[NSKeyedUnarchiver decodeObjectForKey:]  (in Foundation) + 224
+    + !                                               1 _decodeObject  (in Foundation) + 268
+    + !                                                 1 _decodeObjectBinary  (in Foundation) + 2872
+    + !                                                   1 -[NSError initWithCoder:]  (in Foundation) + 428
+    + !                                                     1 -[NSKeyedUnarchiver decodeObjectOfClasses:forKey:]  (in Foundation) + 384
+    + !                                                       1 -[NSKeyedUnarchiver decodeObjectForKey:]  (in Foundation) + 224
+    + !                                                         1 _decodeObject  (in Foundation) + 268
+    + !                                                           1 _decodeObjectBinary  (in Foundation) + 2872
+    + !                                                             1 -[NSDictionary(NSDictionary) initWithCoder:]  (in Foundation) + 152
+    + !                                                               1 -[NSKeyedUnarchiver _decodeArrayOfObjectsForKey:]  (in Foundation) + 1760
+    + !                                                                 1 _decodeObjectBinary  (in Foundation) + 1896
+    + !                                                                   1 -[NSCoder validateClassSupportsSecureCoding:]  (in Foundation) + 52
+    + !                                                                     1 +[NSObject conformsToProtocol:]  (in libobjc.A.dylib) + 48
+    + !                                                                       1 class_conformsToProtocol  (in libobjc.A.dylib) + 104
+    + !                                                                         1 _class_conformsToProtocol_unrealized_nolock(objc_class*, Protocol*)  (in libobjc.A.dylib) + 280
+    + !                                                                           1 protocol_conformsToProtocol_nolock(protocol_t*, protocol_t*)  (in libobjc.A.dylib) + 172
+    + !                                                                             1 _platform_strcmp$VARIANT$Base  (in libsystem_platform.dylib) + 0
+    + 2 start_wqthread  (in libsystem_pthread.dylib) + 0
+    2120 Thread_3
+    + 2115 start_wqthread  (in libsystem_pthread.dylib) + 8
+    + ! 1806 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    + ! 298 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    + ! : 298 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    + ! :   298 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    + ! :     297 _dispatch_lane_invoke  (in libdispatch.dylib) + 392
+    + ! :     | 288 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    + ! :     | + 234 _dispatch_mach_invoke  (in libdispatch.dylib) + 472
+    + ! :     | + ! 234 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    + ! :     | + !   234 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 480
+    + ! :     | + !     234 _dispatch_client_callout4  (in libdispatch.dylib) + 16
+    + ! :     | + !       234 _xpc_connection_mach_event  (in libxpc.dylib) + 1140
+    + ! :     | + !         234 _xpc_connection_call_event_handler  (in libxpc.dylib) + 112
+    + ! :     | + !           233 ???  (in launchservicesd)  load address
+    + ! :     | + !           : 177 _dispatch_lane_barrier_sync_invoke_and_complete  (in libdispatch.dylib) + 56
+    + ! :     | + !           : | 177 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + ! :     | + !           : |   177 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     175 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     + 173 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     + ! 173 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     + !   173 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     + !     173 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     + !       173 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     + !         173 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     + !           173 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     + !             173 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     + !               173 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     + !                 173 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     + !                   173 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     + !                     173 std::basic_streambuf<char>::xsputn(char const*, long)  (in libc++.1.dylib) + 152
+    + ! :     | + !           : |     + !                       173 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     + !                         173 std::basic_string<char>::push_back(char)  (in libc++.1.dylib) + 108
+    + ! :     | + !           : |     + !                           173 std::basic_string<char>::__grow_by(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)  (in libc++.1.dylib) + 104
+    + ! :     | + !           : |     + !                             173 $_0::operator()() const::'lambda0'(unsigned long, std::__type_descriptor_t)::__invoke(unsigned long, std::__type_descriptor_t)  (in libc++abi.dylib) + 16
+    + ! :     | + !           : |     + !                               173 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 512
+    + ! :     | + !           : |     + 2 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     +   2 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     +     2 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     +       2 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     +         2 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     +           2 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |     +             2 _CFXPCCreateXPCObjectFromCFObject  (in CoreFoundation) + 192
+    + ! :     | + !           : |     2 ???  (in launchservicesd)  load address
+    + ! :     | + !           : |       2 xpc_connection_send_message  (in libxpc.dylib) + 136
+    + ! :     | + !           : |         2 _xpc_connection_pack_message  (in libxpc.dylib) + 128
+    + ! :     | + !           : |           2 _xpc_serializer_pack  (in libxpc.dylib) + 732
+    + ! :     | + !           : |             2 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    + ! :     | + !           : |               2 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + ! :     | + !           : |                 2 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 316
+    + ! :     | + !           : |                   2 _xpc_array_serialize  (in libxpc.dylib) + 404
+    + ! :     | + !           : |                     2 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    + ! :     | + !           : |                       2 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + ! :     | + !           : |                         2 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 316
+    + ! :     | + !           : |                           2 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    + ! :     | + !           : |                             2 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + ! :     | + !           : |                               2 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 80
+    + ! :     | + !           : |                                 2 _xpc_serializer_append  (in libxpc.dylib) + 240
+    + ! :     | + !           : 47 _dispatch_sync_f_slow  (in libdispatch.dylib) + 172
+    + ! :     | + !           : | 26 _dispatch_sync_invoke_and_complete_recurse  (in libdispatch.dylib) + 64
+    + ! :     | + !           : | + 26 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + ! :     | + !           : | +   26 ???  (in launchservicesd)  load address
+    + ! :     | + !           : | +     21 ???  (in launchservicesd)  load address
+    + ! :     | + !           : | +     ! 21 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+    + ! :     | + !           : | +     !   21 _xpc_dictionary_dispose  (in libxpc.dylib) + 48
+    + ! :     | + !           : | +     !     21 _xzm_free_pac  (in libsystem_malloc.dylib) + 284
+    + ! :     | + !           : | +     3 ???  (in launchservicesd)  load address
+    + ! :     | + !           : | +     ! 3 ???  (in launchservicesd)  load address
+    + ! :     | + !           : | +     !   3 ???  (in launchservicesd)  load address
+    + ! :     | + !           : | +     !     3 _dispatch_lane_barrier_sync_invoke_and_complete  (in libdispatch.dylib) + 56
+    + ! :     | + !           : | +     !       3 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + ! :     | + !           : | +     !         3 ???  (in launchservicesd)  load address
+    + ! :     | + !           : | +     !           3 xpc_connection_send_notification  (in libxpc.dylib) + 120
+    + ! :     | + !           : | +     !             3 _xpc_connection_enqueue  (in libxpc.dylib) + 204
+    + ! :     | + !           : | +     !               3 dispatch_mach_send_with_result  (in libdispatch.dylib) + 52
+    + ! :     | + !           : | +     !                 3 _dispatch_mach_send_msg  (in libdispatch.dylib) + 392
+    + ! :     | + !           : | +     !                   3 _dispatch_mach_send_drain  (in libdispatch.dylib) + 288
+    + ! :     | + !           : | +     !                     3 _dispatch_mach_msg_send  (in libdispatch.dylib) + 1616
+    + ! :     | + !           : | +     !                       3 _dispatch_mach_msg_send  (in libdispatch.dylib) + 892
+    + ! :     | + !           : | +     !                         3 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    + ! :     | + !           : | +     2 ???  (in launchservicesd)  load address
+    + ! :     | + !           : | +       2 ???  (in launchservicesd)  load address
+    + ! :     | + !           : | +         2 xpc_array_apply  (in libxpc.dylib) + 100
+    + ! :     | + !           : | +           2 ???  (in launchservicesd)  load address
+    + ! :     | + !           : | +             2 -[__NSDictionaryM __setObject:forKey:]  (in CoreFoundation) + 1352
+    + ! :     | + !           : | 21 _dispatch_sync_invoke_and_complete_recurse  (in libdispatch.dylib) + 88
+    + ! :     | + !           : |   21 _dispatch_sync_complete_recurse  (in libdispatch.dylib) + 80
+    + ! :     | + !           : |     21 _dispatch_waiter_wake  (in libdispatch.dylib) + 88
+    + ! :     | + !           : |       21 _dispatch_event_loop_wake_owner  (in libdispatch.dylib) + 392
+    + ! :     | + !           : |         21 kevent_id  (in libsystem_kernel.dylib) + 8
+    + ! :     | + !           : 9 _dispatch_sync_f_slow  (in libdispatch.dylib) + 144
+    + ! :     | + !           :   9 __DISPATCH_WAIT_FOR_QUEUE__  (in libdispatch.dylib) + 432
+    + ! :     | + !           :     9 _dispatch_event_loop_wait_for_ownership  (in libdispatch.dylib) + 384
+    + ! :     | + !           :       9 kevent_id  (in libsystem_kernel.dylib) + 8
+    + ! :     | + !           1 ???  (in launchservicesd)  load address
+    + ! :     | + !             1 _Block_object_dispose  (in libsystem_blocks.dylib) + 0
+    + ! :     | + 54 _dispatch_source_invoke  (in libdispatch.dylib) + 848
+    + ! :     | +   54 _dispatch_source_latch_and_call  (in libdispatch.dylib) + 392
+    + ! :     | +     54 _dispatch_continuation_pop  (in libdispatch.dylib) + 596
+    + ! :     | +       54 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + ! :     | +         54 ???  (in launchservicesd)  load address
+    + ! :     | +           54 ???  (in launchservicesd)  load address
+    + ! :     | +             30 ???  (in launchservicesd)  load address
+    + ! :     | +             : 30 ???  (in launchservicesd)  load address
+    + ! :     | +             :   30 ???  (in launchservicesd)  load address
+    + ! :     | +             :     30 ???  (in launchservicesd)  load address
+    + ! :     | +             :       30 _xpc_dictionary_copy  (in libxpc.dylib) + 88
+    + ! :     | +             :         26 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + ! :     | +             :         | 24 _xpc_dictionary_copy_apply  (in libxpc.dylib) + 36
+    + ! :     | +             :         | + 24 _xpc_dictionary_copy  (in libxpc.dylib) + 88
+    + ! :     | +             :         | +   24 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + ! :     | +             :         | +     24 _xpc_dictionary_node_get_key  (in libxpc.dylib) + 32
+    + ! :     | +             :         | 2 _xpc_dictionary_copy_apply  (in libxpc.dylib) + 76
+    + ! :     | +             :         |   2 ???  (in <unknown binary>)
+    + ! :     | +             :         4 _xpc_dictionary_copy_apply  (in libxpc.dylib) + 4
+    + ! :     | +             16 ???  (in launchservicesd)  load address
+    + ! :     | +             : 15 ???  (in launchservicesd)  load address
+    + ! :     | +             : | 15 _xzm_xzone_madvise_freelist_chunk  (in libsystem_malloc.dylib) + 92
+    + ! :     | +             : |   15 madvise  (in libsystem_kernel.dylib) + 8
+    + ! :     | +             : 1 ???  (in launchservicesd)  load address
+    + ! :     | +             :   1 ???  (in launchservicesd)  load address
+    + ! :     | +             :     1 ???  (in launchservicesd)  load address
+    + ! :     | +             :       1 operator new(unsigned long)  (in libc++abi.dylib) + 52
+    + ! :     | +             :         1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 768
+    + ! :     | +             8 ???  (in launchservicesd)  load address
+    + ! :     | +               8 ???  (in launchservicesd)  load address
+    + ! :     | +                 5 ???  (in launchservicesd)  load address
+    + ! :     | +                 | 5 ???  (in launchservicesd)  load address
+    + ! :     | +                 |   5 ???  (in launchservicesd)  load address
+    + ! :     | +                 |     5 ???  (in launchservicesd)  load address
+    + ! :     | +                 |       5 __CFStringHash  (in CoreFoundation) + 232,200  [,]
+    + ! :     | +                 3 ???  (in launchservicesd)  load address
+    + ! :     | +                   3 CFArrayGetFirstIndexOfValue  (in CoreFoundation) + 128
+    + ! :     | +                     3 CFEqual  (in CoreFoundation) + 40
+    + ! :     | 9 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 948
+    + ! :     |   9 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + ! :     |     9 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    + ! :     |       4 ???  (in launchservicesd)  load address
+    + ! :     |       ! 4 _dispatch_lane_barrier_sync_invoke_and_complete  (in libdispatch.dylib) + 56
+    + ! :     |       !   4 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + ! :     |       !     2 ???  (in launchservicesd)  load address
+    + ! :     |       !     : 2 ???  (in launchservicesd)  load address
+    + ! :     |       !     :   2 ???  (in launchservicesd)  load address
+    + ! :     |       !     :     2 ???  (in launchservicesd)  load address
+    + ! :     |       !     :       1 ???  (in launchservicesd)  load address
+    + ! :     |       !     :       | 1 ???  (in launchservicesd)  load address
+    + ! :     |       !     :       |   1 ???  (in launchservicesd)  load address
+    + ! :     |       !     :       |     1 ???  (in launchservicesd)  load address
+    + ! :     |       !     :       |       1 ???  (in launchservicesd)  load address
+    + ! :     |       !     :       |         1 ???  (in launchservicesd)  load address
+    + ! :     |       !     :       |           1 CFDictionaryContainsKey  (in CoreFoundation) + 56
+    + ! :     |       !     :       |             1 -[NSDictionary containsKey:]  (in CoreFoundation) + 56
+    + ! :     |       !     :       |               1 -[__NSDictionaryM objectForKey:]  (in CoreFoundation) + 96
+    + ! :     |       !     :       1 ???  (in launchservicesd)  load address
+    + ! :     |       !     :         1 _dispatch_source_wakeup  (in libdispatch.dylib) + 48
+    + ! :     |       !     1 ???  (in launchservicesd)  load address
+    + ! :     |       !     : 1 ???  (in launchservicesd)  load address
+    + ! :     |       !     :   1 _dispatch_lane_barrier_sync_invoke_and_complete  (in libdispatch.dylib) + 56
+    + ! :     |       !     :     1 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + ! :     |       !     :       1 ???  (in launchservicesd)  load address
+    + ! :     |       !     :         1 -[__NSDictionaryM objectForKey:]  (in CoreFoundation) + 108
+    + ! :     |       !     :           1 __CFNumberHash  (in CoreFoundation) + 220
+    + ! :     |       !     :             1 __CFNumberGetValue  (in CoreFoundation) + 96
+    + ! :     |       !     1 ???  (in launchservicesd)  load address
+    + ! :     |       !       1 ???  (in launchservicesd)  load address
+    + ! :     |       !         1 ???  (in launchservicesd)  load address
+    + ! :     |       !           1 _dispatch_event_loop_poke  (in libdispatch.dylib) + 336
+    + ! :     |       !             1 kevent_id  (in libsystem_kernel.dylib) + 8
+    + ! :     |       3 ???  (in launchservicesd)  load address
+    + ! :     |       ! 3 SecCodeCheckValidityWithErrors  (in Security) + 136
+    + ! :     |       !   3 Security::CodeSigning::SecCode::checkValidity(unsigned int)  (in Security) + 320
+    + ! :     |       !     2 Security::CodeSigning::SecStaticCode::validateNonResourceComponents()  (in Security) + 112
+    + ! :     |       !     : 2 Security::CodeSigning::ProcessDynamicCode::component(unsigned int, int)  (in Security) + 60
+    + ! :     |       !     :   2 Security::CodeSigning::PidDiskRep::fetchData()  (in Security) + 236
+    + ! :     |       !     :     2 xpc_connection_send_message_with_reply_sync  (in libxpc.dylib) + 328
+    + ! :     |       !     :       2 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 60
+    + ! :     |       !     :         2 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 548
+    + ! :     |       !     :           2 mach_msg  (in libsystem_kernel.dylib) + 24
+    + ! :     |       !     :             2 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480
+    + ! :     |       !     :               2 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    + ! :     |       !     1 Security::CodeSigning::SecStaticCode::validateNonResourceComponents()  (in Security) + 24
+    + ! :     |       !       1 Security::CodeSigning::SecStaticCode::validateDirectory()  (in Security) + 1732
+    + ! :     |       !         1 SecTrustEvaluateInternal  (in Security) + 48
+    + ! :     |       !           1 SecTrustEvaluateIfNecessary  (in Security) + 220
+    + ! :     |       !             1 _dispatch_lane_barrier_sync_invoke_and_complete  (in libdispatch.dylib) + 56
+    + ! :     |       !               1 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + ! :     |       !                 1 __SecTrustEvaluateIfNecessary_block_invoke  (in Security) + 288
+    + ! :     |       !                   1 _os_activity_initiate_impl  (in libsystem_trace.dylib) + 64
+    + ! :     |       !                     1 __SecTrustEvaluateIfNecessary_block_invoke_2  (in Security) + 116
+    + ! :     |       !                       1 SecOSStatusWith  (in Security) + 40
+    + ! :     |       !                         1 __SecTrustEvaluateIfNecessary_block_invoke_3  (in Security) + 508
+    + ! :     |       !                           1 securityd_send_sync_and_do  (in Security) + 88
+    + ! :     |       !                             1 security_fw_send_message_with_reply_sync_inner  (in Security) + 92
+    + ! :     |       !                               1 xpc_connection_send_message_with_reply_sync  (in libxpc.dylib) + 328
+    + ! :     |       !                                 1 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 60
+    + ! :     |       !                                   1 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 548
+    + ! :     |       !                                     1 mach_msg  (in libsystem_kernel.dylib) + 24
+    + ! :     |       !                                       1 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480
+    + ! :     |       !                                         1 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    + ! :     |       1 ???  (in launchservicesd)  load address
+    + ! :     |       ! 1 SecCodeCopyGuestWithAttributes  (in Security) + 164
+    + ! :     |       !   1 Security::CodeSigning::SecCode::autoLocateGuest(__CFDictionary const*, unsigned int)  (in Security) + 116
+    + ! :     |       !     1 csops_audittoken  (in libsystem_kernel.dylib) + 8
+    + ! :     |       1 ???  (in launchservicesd)  load address
+    + ! :     |         1 xpc_connection_send_message  (in libxpc.dylib) + 136
+    + ! :     |           1 _xpc_connection_pack_message  (in libxpc.dylib) + 128
+    + ! :     |             1 _xpc_serializer_pack  (in libxpc.dylib) + 224
+    + ! :     |               1 dispatch_mach_msg_create  (in libdispatch.dylib) + 152
+    + ! :     |                 1 _os_object_alloc_realized  (in libdispatch.dylib) + 32
+    + ! :     |                   1 class_createInstance  (in libobjc.A.dylib) + 76
+    + ! :     |                     1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324
+    + ! :     |                       1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 340
+    + ! :     |                         1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 548
+    + ! :     1 _dispatch_mach_invoke  (in libdispatch.dylib) + 472
+    + ! :       1 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    + ! :         1 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 480
+    + ! :           1 _dispatch_client_callout4  (in libdispatch.dylib) + 16
+    + ! :             1 _xpc_connection_mach_event  (in libxpc.dylib) + 1304
+    + ! :               1 _xpc_connection_pass2mig  (in libxpc.dylib) + 256
+    + ! :                 1 _Xmach_notify_port_destroyed  (in libxpc.dylib) + 312
+    + ! :                   1 _xpc_connection_call_event_handler  (in libxpc.dylib) + 112
+    + ! :                     1 ???  (in launchservicesd)  load address
+    + ! :                       1 _dispatch_lane_barrier_sync_invoke_and_complete  (in libdispatch.dylib) + 56
+    + ! :                         1 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + ! :                           1 ???  (in launchservicesd)  load address
+    + ! :                             1 _platform_memset  (in libsystem_platform.dylib) + 108
+    + ! 11 _pthread_wqthread  (in libsystem_pthread.dylib) + 232
+    + !   11 _dispatch_worker_thread2  (in libdispatch.dylib) + 184
+    + !     11 _dispatch_root_queue_drain  (in libdispatch.dylib) + 708
+    + !       11 <deduplicated_symbol>  (in libdispatch.dylib) + 28
+    + !         11 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + !           11 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    + !             11 ???  (in launchservicesd)  load address
+    + !               9 ???  (in launchservicesd)  load address
+    + !               | 9 ???  (in launchservicesd)  load address
+    + !               |   9 CFCopyDescription  (in CoreFoundation) + 484
+    + !               |     9 ???  (in launchservicesd)  load address
+    + !               |       9 ???  (in launchservicesd)  load address
+    + !               |         9 ???  (in launchservicesd)  load address
+    + !               |           9 std::basic_streambuf<char>::xsputn(char const*, long)  (in libc++.1.dylib) + 152
+    + !               |             9 ???  (in launchservicesd)  load address
+    + !               |               9 std::basic_string<char>::push_back(char)  (in libc++.1.dylib) + 108
+    + !               |                 9 std::basic_string<char>::__grow_by(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)  (in libc++.1.dylib) + 104
+    + !               |                   9 $_0::operator()() const::'lambda0'(unsigned long, std::__type_descriptor_t)::__invoke(unsigned long, std::__type_descriptor_t)  (in libc++abi.dylib) + 16
+    + !               |                     9 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 104
+    + !               2 ???  (in launchservicesd)  load address
+    + !                 2 xpc_connection_send_message  (in libxpc.dylib) + 176
+    + !                   2 _xpc_connection_enqueue  (in libxpc.dylib) + 204
+    + !                     2 dispatch_mach_send_with_result  (in libdispatch.dylib) + 52
+    + !                       2 _dispatch_mach_send_msg  (in libdispatch.dylib) + 312
+    + !                         2 _dispatch_mach_msg_send  (in libdispatch.dylib) + 892
+    + !                           2 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    + 2 ???  (in <unknown binary>)
+    + ! 2 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    + 2 start_wqthread  (in libsystem_pthread.dylib) + 0
+    + 1 ???  (in <unknown binary>)
+    +   1 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    2120 Thread_4
+    + 2118 start_wqthread  (in libsystem_pthread.dylib) + 8
+    + ! 1858 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    + ! 260 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    + !   260 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    + !     260 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    + !       240 _dispatch_lane_invoke  (in libdispatch.dylib) + 392
+    + !       | 173 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+    + !       | + 173 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + !       | +   173 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    + !       | +     149 ???  (in launchservicesd)  load address
+    + !       | +     ! 143 xpc_connection_send_notification  (in libxpc.dylib) + 64
+    + !       | +     ! : 143 _xpc_connection_pack_message  (in libxpc.dylib) + 128
+    + !       | +     ! :   65 _xpc_serializer_pack  (in libxpc.dylib) + 116
+    + !       | +     ! :   | 65 _xpc_is_cyclic  (in libxpc.dylib) + 88
+    + !       | +     ! :   |   65 _xpc_collection_apply_f  (in libxpc.dylib) + 268
+    + !       | +     ! :   |     65 xpc_dictionary_apply  (in libxpc.dylib) + 132
+    + !       | +     ! :   |       65 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !       | +     ! :   |         65 _xpc_dictionary_apply_apply  (in libxpc.dylib) + 60
+    + !       | +     ! :   |           65 _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+    + !       | +     ! :   |             65 _xpc_collection_apply_f  (in libxpc.dylib) + 268
+    + !       | +     ! :   |               65 xpc_dictionary_apply  (in libxpc.dylib) + 132
+    + !       | +     ! :   |                 65 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !       | +     ! :   |                   65 _xpc_dictionary_apply_apply  (in libxpc.dylib) + 60
+    + !       | +     ! :   |                     44 _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+    + !       | +     ! :   |                     + 44 object_getClass  (in libobjc.A.dylib) + 8
+    + !       | +     ! :   |                     21 _xpc_is_cyclic_helper  (in libxpc.dylib) + 68
+    + !       | +     ! :   54 _xpc_serializer_pack  (in libxpc.dylib) + 160
+    + !       | +     ! :   | 54 _xpc_serializer_apply  (in libxpc.dylib) + 300
+    + !       | +     ! :   |   54 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !       | +     ! :   |     54 _xpc_dictionary_apply_f_apply  (in libxpc.dylib) + 48
+    + !       | +     ! :   |       54 _xpc_serializer_apply  (in libxpc.dylib) + 300
+    + !       | +     ! :   |         54 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !       | +     ! :   |           54 _xpc_dictionary_apply_f_apply  (in libxpc.dylib) + 48
+    + !       | +     ! :   |             53 _xpc_serializer_apply  (in libxpc.dylib) + 224
+    + !       | +     ! :   |             1 xpc_array_apply_f  (in libxpc.dylib) + 72
+    + !       | +     ! :   |               1 object_getClass  (in libobjc.A.dylib) + 136
+    + !       | +     ! :   24 _xpc_serializer_pack  (in libxpc.dylib) + 224
+    + !       | +     ! :     24 dispatch_mach_msg_create  (in libdispatch.dylib) + 152
+    + !       | +     ! :       24 _os_object_alloc_realized  (in libdispatch.dylib) + 32
+    + !       | +     ! :         24 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 376
+    + !       | +     ! 6 xpc_connection_send_notification  (in libxpc.dylib) + 120
+    + !       | +     !   6 _xpc_connection_enqueue  (in libxpc.dylib) + 204
+    + !       | +     !     6 dispatch_mach_send_with_result  (in libdispatch.dylib) + 52
+    + !       | +     !       6 _dispatch_mach_send_msg  (in libdispatch.dylib) + 392
+    + !       | +     !         6 _dispatch_mach_send_drain  (in libdispatch.dylib) + 288
+    + !       | +     !           6 mach_msg2_internal  (in libsystem_kernel.dylib) + 0
+    + !       | +     24 ???  (in launchservicesd)  load address
+    + !       | +       24 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+    + !       | +         24 _xpc_dictionary_dispose  (in libxpc.dylib) + 48
+    + !       | +           24 _xpc_dictionary_node_free  (in libxpc.dylib) + 80
+    + !       | +             24 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+    + !       | +               24 _xpc_dictionary_dispose  (in libxpc.dylib) + 48
+    + !       | +                 24 _xpc_dictionary_node_free  (in libxpc.dylib) + 80
+    + !       | +                   24 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+    + !       | +                     24 -[OS_dispatch_data dealloc]  (in libdispatch.dylib) + 36
+    + !       | +                       24 _dispatch_root_queue_poke_slow  (in libdispatch.dylib) + 312
+    + !       | +                         24 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    + !       | 55 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 948
+    + !       | + 55 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + !       | +   55 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    + !       | +     30 ???  (in launchservicesd)  load address
+    + !       | +     ! 30 _dispatch_lane_barrier_sync_invoke_and_complete  (in libdispatch.dylib) + 56
+    + !       | +     !   30 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + !       | +     !     11 ???  (in launchservicesd)  load address
+    + !       | +     !     : 11 ???  (in launchservicesd)  load address
+    + !       | +     !     :   8 ???  (in launchservicesd)  load address
+    + !       | +     !     :   | 8 ???  (in launchservicesd)  load address
+    + !       | +     !     :   |   8 ???  (in launchservicesd)  load address
+    + !       | +     !     :   |     8 ???  (in launchservicesd)  load address
+    + !       | +     !     :   |       8 ???  (in launchservicesd)  load address
+    + !       | +     !     :   |         8 ???  (in launchservicesd)  load address
+    + !       | +     !     :   |           4 ???  (in launchservicesd)  load address
+    + !       | +     !     :   |           + 4 ???  (in launchservicesd)  load address
+    + !       | +     !     :   |           +   4 ???  (in launchservicesd)  load address
+    + !       | +     !     :   |           +     4 ???  (in launchservicesd)  load address
+    + !       | +     !     :   |           +       2 ???  (in launchservicesd)  load address
+    + !       | +     !     :   |           +       ! 2 -[__NSDictionaryM objectForKey:]  (in CoreFoundation) + 248
+    + !       | +     !     :   |           +       2 ???  (in launchservicesd)  load address
+    + !       | +     !     :   |           +         2 CFRetain  (in CoreFoundation) + 204
+    + !       | +     !     :   |           2 ???  (in launchservicesd)  load address
+    + !       | +     !     :   |           + 2 ???  (in launchservicesd)  load address
+    + !       | +     !     :   |           +   2 CFDictionaryContainsKey  (in CoreFoundation) + 56
+    + !       | +     !     :   |           +     2 -[NSDictionary containsKey:]  (in CoreFoundation) + 56
+    + !       | +     !     :   |           +       2 -[__NSDictionaryM objectForKey:]  (in CoreFoundation) + 248
+    + !       | +     !     :   |           2 ???  (in launchservicesd)  load address
+    + !       | +     !     :   |             2 __CF_IS_OBJC  (in CoreFoundation) + 168
+    + !       | +     !     :   2 ???  (in launchservicesd)  load address
+    + !       | +     !     :   | 2 ???  (in launchservicesd)  load address
+    + !       | +     !     :   |   2 xpc_coalition_copy_info  (in libxpc.dylib) + 156
+    + !       | +     !     :   |     2 _xpc_interface_routine  (in libxpc.dylib) + 248
+    + !       | +     !     :   |       2 _xpc_pipe_routine  (in libxpc.dylib) + 420
+    + !       | +     !     :   |         2 _xpc_pipe_mach_msg  (in libxpc.dylib) + 56
+    + !       | +     !     :   |           2 mach_msg  (in libsystem_kernel.dylib) + 24
+    + !       | +     !     :   |             2 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480
+    + !       | +     !     :   |               2 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    + !       | +     !     :   1 ???  (in launchservicesd)  load address
+    + !       | +     !     :     1 ???  (in launchservicesd)  load address
+    + !       | +     !     :       1 lstat  (in libsystem_kernel.dylib) + 8
+    + !       | +     !     4 ???  (in launchservicesd)  load address
+    + !       | +     !     : 2 ???  (in launchservicesd)  load address
+    + !       | +     !     : | 2 ???  (in launchservicesd)  load address
+    + !       | +     !     : |   2 std::basic_ostream<char>::__put_num[abi:nqe220106]<unsigned long long>(unsigned long long)  (in libc++.1.dylib) + 316
+    + !       | +     !     : |     2 std::__pad_and_output[abi:nqe220106]<char>(std::ostreambuf_iterator<char>, char const*, char const*, char const*, std::ios_base&, char)  (in libc++.1.dylib) + 0
+    + !       | +     !     : 2 ???  (in launchservicesd)  load address
+    + !       | +     !     :   2 ???  (in launchservicesd)  load address
+    + !       | +     !     :     2 _dispatch_event_loop_poke  (in libdispatch.dylib) + 336
+    + !       | +     !     :       2 kevent_id  (in libsystem_kernel.dylib) + 8
+    + !       | +     !     3 ???  (in launchservicesd)  load address
+    + !       | +     !     : 3 ???  (in launchservicesd)  load address
+    + !       | +     !     :   3 ???  (in launchservicesd)  load address
+    + !       | +     !     :     3 ???  (in launchservicesd)  load address
+    + !       | +     !     :       3 _xpc_dictionary_copy  (in libxpc.dylib) + 88
+    + !       | +     !     :         3 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !       | +     !     :           3 _xpc_dictionary_copy_apply  (in libxpc.dylib) + 36
+    + !       | +     !     :             3 _xpc_dictionary_copy  (in libxpc.dylib) + 88
+    + !       | +     !     :               3 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !       | +     !     :                 3 _xpc_dictionary_copy_apply  (in libxpc.dylib) + 68
+    + !       | +     !     :                   3 _xpc_dictionary_insert  (in libxpc.dylib) + 500
+    + !       | +     !     :                     3 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 524
+    + !       | +     !     3 ???  (in launchservicesd)  load address
+    + !       | +     !     : 2 ???  (in launchservicesd)  load address
+    + !       | +     !     : | 2 ???  (in launchservicesd)  load address
+    + !       | +     !     : |   2 ???  (in launchservicesd)  load address
+    + !       | +     !     : |     2 ???  (in launchservicesd)  load address
+    + !       | +     !     : |       2 ???  (in launchservicesd)  load address
+    + !       | +     !     : |         2 -[RBSAssertion initWithExplanation:target:attributes:]  (in RunningBoardServices) + 112
+    + !       | +     !     : |           2 +[RBSAssertionDescriptor descriptorWithIdentifier:target:explanation:attributes:]  (in RunningBoardServices) + 120
+    + !       | +     !     : |             2 -[RBSAssertionDescriptor _initWithIdentifier:target:explanation:attributes:]  (in RunningBoardServices) + 64
+    + !       | +     !     : 1 ???  (in launchservicesd)  load address
+    + !       | +     !     :   1 ???  (in launchservicesd)  load address
+    + !       | +     !     3 ???  (in launchservicesd)  load address
+    + !       | +     !     : 3 ???  (in launchservicesd)  load address
+    + !       | +     !     :   3 -[__NSDictionaryM copyWithZone:]  (in CoreFoundation) + 104
+    + !       | +     !     :     3 __CFAllocateObject  (in CoreFoundation) + 20
+    + !       | +     !     :       3 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 452
+    + !       | +     !     2 ???  (in launchservicesd)  load address
+    + !       | +     !     : 2 ???  (in launchservicesd)  load address
+    + !       | +     !     :   2 SecKeyGetTypeID  (in Security) + 0
+    + !       | +     !     2 ???  (in launchservicesd)  load address
+    + !       | +     !     : 2 ???  (in launchservicesd)  load address
+    + !       | +     !     :   2 ???  (in launchservicesd)  load address
+    + !       | +     !     :     2 ???  (in launchservicesd)  load address
+    + !       | +     !     :       2 ???  (in launchservicesd)  load address
+    + !       | +     !     :         2 ???  (in launchservicesd)  load address
+    + !       | +     !     :           2 _CFXPCCreateXPCObjectFromCFObject  (in CoreFoundation) + 640
+    + !       | +     !     :             2 _xzm_xzone_madvise_freelist_chunk  (in libsystem_malloc.dylib) + 92
+    + !       | +     !     :               2 madvise  (in libsystem_kernel.dylib) + 8
+    + !       | +     !     2 ???  (in launchservicesd)  load address
+    + !       | +     !       2 ???  (in launchservicesd)  load address
+    + !       | +     !         2 ???  (in launchservicesd)  load address
+    + !       | +     !           2 ???  (in launchservicesd)  load address
+    + !       | +     !             2 ???  (in launchservicesd)  load address
+    + !       | +     !               2 _CFXPCCreateXPCObjectFromCFObject  (in CoreFoundation) + 640
+    + !       | +     !                 2 _xzm_xzone_madvise_freelist_chunk  (in libsystem_malloc.dylib) + 92
+    + !       | +     !                   2 madvise  (in libsystem_kernel.dylib) + 8
+    + !       | +     22 ???  (in launchservicesd)  load address
+    + !       | +     ! 22 SecCodeCheckValidityWithErrors  (in Security) + 136
+    + !       | +     !   22 Security::CodeSigning::SecCode::checkValidity(unsigned int)  (in Security) + 320
+    + !       | +     !     11 Security::CodeSigning::SecStaticCode::validateNonResourceComponents()  (in Security) + 24
+    + !       | +     !     : 5 Security::CodeSigning::SecStaticCode::validateDirectory()  (in Security) + 1732
+    + !       | +     !     : | 5 SecTrustEvaluateInternal  (in Security) + 48
+    + !       | +     !     : |   5 SecTrustEvaluateIfNecessary  (in Security) + 220
+    + !       | +     !     : |     5 _dispatch_lane_barrier_sync_invoke_and_complete  (in libdispatch.dylib) + 56
+    + !       | +     !     : |       5 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + !       | +     !     : |         5 __SecTrustEvaluateIfNecessary_block_invoke  (in Security) + 288
+    + !       | +     !     : |           5 _os_activity_initiate_impl  (in libsystem_trace.dylib) + 64
+    + !       | +     !     : |             5 __SecTrustEvaluateIfNecessary_block_invoke_2  (in Security) + 116
+    + !       | +     !     : |               5 SecOSStatusWith  (in Security) + 40
+    + !       | +     !     : |                 5 __SecTrustEvaluateIfNecessary_block_invoke_3  (in Security) + 508
+    + !       | +     !     : |                   5 securityd_send_sync_and_do  (in Security) + 88
+    + !       | +     !     : |                     5 security_fw_send_message_with_reply_sync_inner  (in Security) + 92
+    + !       | +     !     : |                       5 xpc_connection_send_message_with_reply_sync  (in libxpc.dylib) + 328
+    + !       | +     !     : |                         5 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 60
+    + !       | +     !     : |                           5 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 296
+    + !       | +     !     : |                             5 _dispatch_mach_send_msg  (in libdispatch.dylib) + 392
+    + !       | +     !     : |                               5 _dispatch_mach_send_drain  (in libdispatch.dylib) + 288
+    + !       | +     !     : |                                 5 _dispatch_mach_msg_send  (in libdispatch.dylib) + 892
+    + !       | +     !     : |                                   5 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    + !       | +     !     : 4 Security::CodeSigning::SecStaticCode::validateDirectory()  (in Security) + 1028
+    + !       | +     !     : | 4 CMSDecoderCopySignerStatus  (in Security) + 196
+    + !       | +     !     : |   3 SecCmsSignedDataVerifySignerInfo_internal  (in Security) + 596
+    + !       | +     !     : |   + 3 VFY_VerifyAll  (in Security) + 264
+    + !       | +     !     : |   +   3 _CFRelease  (in CoreFoundation) + 1212
+    + !       | +     !     : |   +     3 _xzm_xzone_madvise_freelist_chunk  (in libsystem_malloc.dylib) + 92
+    + !       | +     !     : |   +       3 madvise  (in libsystem_kernel.dylib) + 8
+    + !       | +     !     : |   1 SecCmsSignedDataVerifySignerInfo_internal  (in Security) + 276
+    + !       | +     !     : |     1 SecCertificateCopyKey  (in Security) + 36
+    + !       | +     !     : |       1 _SecCertificateCopyKey_locked  (in Security) + 132
+    + !       | +     !     : |         1 _CFRelease  (in CoreFoundation) + 1212
+    + !       | +     !     : |           1 _xzm_xzone_madvise_freelist_chunk  (in libsystem_malloc.dylib) + 92
+    + !       | +     !     : |             1 madvise  (in libsystem_kernel.dylib) + 8
+    + !       | +     !     : 2 Security::CodeSigning::SecStaticCode::validateDirectory()  (in Security) + 1744
+    + !       | +     !     :   2 SecTrustCopyCertificateChain  (in Security) + 144
+    + !       | +     !     :     2 _dispatch_lane_barrier_sync_invoke_and_complete  (in libdispatch.dylib) + 56
+    + !       | +     !     :       2 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + !       | +     !     :         2 __SecTrustCopyCertificateChain_block_invoke  (in Security) + 60
+    + !       | +     !     :           2 __NSArrayI_new  (in CoreFoundation) + 0
+    + !       | +     !     11 Security::CodeSigning::SecStaticCode::validateNonResourceComponents()  (in Security) + 112
+    + !       | +     !       11 Security::CodeSigning::ProcessDynamicCode::component(unsigned int, int)  (in Security) + 60
+    + !       | +     !         7 Security::CodeSigning::PidDiskRep::fetchData()  (in Security) + 236
+    + !       | +     !         | 7 xpc_connection_send_message_with_reply_sync  (in libxpc.dylib) + 328
+    + !       | +     !         |   7 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 60
+    + !       | +     !         |     5 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 296
+    + !       | +     !         |     + 5 _dispatch_mach_send_msg  (in libdispatch.dylib) + 392
+    + !       | +     !         |     +   5 _dispatch_mach_send_drain  (in libdispatch.dylib) + 288
+    + !       | +     !         |     +     3 _dispatch_mach_msg_send  (in libdispatch.dylib) + 1616
+    + !       | +     !         |     +     ! 3 _dispatch_mach_msg_send  (in libdispatch.dylib) + 1260
+    + !       | +     !         |     +     !   3 _dispatch_event_loop_poke  (in libdispatch.dylib) + 336
+    + !       | +     !         |     +     !     3 kevent_id  (in libsystem_kernel.dylib) + 8
+    + !       | +     !         |     +     2 _dispatch_mach_msg_send  (in libdispatch.dylib) + 212
+    + !       | +     !         |     2 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 548
+    + !       | +     !         |       2 mach_msg  (in libsystem_kernel.dylib) + 24
+    + !       | +     !         |         2 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480
+    + !       | +     !         |           2 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    + !       | +     !         2 CFDataGetBytePtr  (in CoreFoundation) + 0
+    + !       | +     !         2 Security::CodeSigning::PidDiskRep::fetchData()  (in Security) + 92
+    + !       | +     !           2 xpc_connection_resume  (in libxpc.dylib) + 104
+    + !       | +     !             2 _xpc_connection_activate_if_needed  (in libxpc.dylib) + 548
+    + !       | +     !               2 _xpc_connection_init  (in libxpc.dylib) + 444
+    + !       | +     !                 2 _xpc_connection_bootstrap_look_up_slow  (in libxpc.dylib) + 408
+    + !       | +     !                   2 _xpc_look_up_endpoint  (in libxpc.dylib) + 328
+    + !       | +     !                     2 _xpc_interface_routine  (in libxpc.dylib) + 248
+    + !       | +     !                       2 _xpc_pipe_routine  (in libxpc.dylib) + 420
+    + !       | +     !                         2 _xpc_pipe_mach_msg  (in libxpc.dylib) + 56
+    + !       | +     !                           2 mach_msg  (in libsystem_kernel.dylib) + 24
+    + !       | +     !                             2 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480
+    + !       | +     !                               2 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    + !       | +     3 ???  (in launchservicesd)  load address
+    + !       | +       3 SecCodeCopySigningInformation  (in Security) + 140
+    + !       | +         3 Security::CodeSigning::SecStaticCode::signingInformation(unsigned int)  (in Security) + 1712
+    + !       | +           3 -[__NSDictionaryM __setObject:forKey:]  (in CoreFoundation) + 836
+    + !       | +             3 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 16
+    + !       | 12 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    + !       |   9 _dispatch_source_invoke  (in libdispatch.dylib) + 848
+    + !       |   ! 9 _dispatch_source_latch_and_call  (in libdispatch.dylib) + 392
+    + !       |   !   9 _dispatch_continuation_pop  (in libdispatch.dylib) + 596
+    + !       |   !     9 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + !       |   !       9 ???  (in launchservicesd)  load address
+    + !       |   !         9 ???  (in launchservicesd)  load address
+    + !       |   !           9 ???  (in launchservicesd)  load address
+    + !       |   !             5 ???  (in launchservicesd)  load address
+    + !       |   !             : 3 xpc_dictionary_set_string  (in libxpc.dylib) + 36
+    + !       |   !             : | 3 _xpc_string_create_base  (in libxpc.dylib) + 40
+    + !       |   !             : |   3 _os_object_alloc_realized  (in libdispatch.dylib) + 32
+    + !       |   !             : |     3 objc_class::realizeIfNeeded()  (in libobjc.A.dylib) + 52
+    + !       |   !             : 2 xpc_dictionary_set_string  (in libxpc.dylib) + 60
+    + !       |   !             :   2 _xpc_dictionary_insert  (in libxpc.dylib) + 540
+    + !       |   !             2 ???  (in launchservicesd)  load address
+    + !       |   !             : 2 CFGetTypeID  (in CoreFoundation) + 312
+    + !       |   !             2 ???  (in launchservicesd)  load address
+    + !       |   !               2 xpc_dictionary_set_uint64  (in libxpc.dylib) + 36
+    + !       |   !                 2 _xpc_uint64_create_tagged  (in libxpc.dylib) + 40
+    + !       |   3 _dispatch_mach_invoke  (in libdispatch.dylib) + 472
+    + !       |     3 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    + !       |       3 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 480
+    + !       |         3 _dispatch_client_callout4  (in libdispatch.dylib) + 16
+    + !       |           3 _xpc_connection_mach_event  (in libxpc.dylib) + 1140
+    + !       |             3 _xpc_connection_call_event_handler  (in libxpc.dylib) + 112
+    + !       |               3 ???  (in launchservicesd)  load address
+    + !       |                 2 _dispatch_sync_f_slow  (in libdispatch.dylib) + 172
+    + !       |                 : 2 _dispatch_sync_invoke_and_complete_recurse  (in libdispatch.dylib) + 64
+    + !       |                 :   2 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + !       |                 :     2 ???  (in launchservicesd)  load address
+    + !       |                 :       2 ???  (in launchservicesd)  load address
+    + !       |                 :         2 xpc_connection_send_message  (in libxpc.dylib) + 176
+    + !       |                 :           2 _xpc_connection_enqueue  (in libxpc.dylib) + 204
+    + !       |                 :             2 dispatch_mach_send_with_result  (in libdispatch.dylib) + 52
+    + !       |                 :               2 _dispatch_mach_send_msg  (in libdispatch.dylib) + 312
+    + !       |                 :                 2 _dispatch_mach_msg_send  (in libdispatch.dylib) + 892
+    + !       |                 :                   2 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    + !       |                 1 _dispatch_sync_f_slow  (in libdispatch.dylib) + 144
+    + !       |                   1 __DISPATCH_WAIT_FOR_QUEUE__  (in libdispatch.dylib) + 432
+    + !       |                     1 _dispatch_event_loop_wait_for_ownership  (in libdispatch.dylib) + 384
+    + !       |                       1 kevent_id  (in libsystem_kernel.dylib) + 8
+    + !       20 _dispatch_mach_invoke  (in libdispatch.dylib) + 472
+    + !         20 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    + !           20 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 480
+    + !             20 _dispatch_client_callout4  (in libdispatch.dylib) + 16
+    + !               20 _xpc_connection_mach_event  (in libxpc.dylib) + 1304
+    + !                 20 _xpc_connection_pass2mig  (in libxpc.dylib) + 256
+    + !                   20 _Xmach_notify_port_destroyed  (in libxpc.dylib) + 312
+    + !                     20 _xpc_connection_call_event_handler  (in libxpc.dylib) + 112
+    + !                       20 ???  (in launchservicesd)  load address
+    + !                         20 ???  (in launchservicesd)  load address
+    + !                           17 ???  (in launchservicesd)  load address
+    + !                           + 17 ???  (in launchservicesd)  load address
+    + !                           +   17 ???  (in launchservicesd)  load address
+    + !                           +     17 _dispatch_lane_barrier_sync_invoke_and_complete  (in libdispatch.dylib) + 56
+    + !                           +       17 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + !                           +         17 ???  (in launchservicesd)  load address
+    + !                           +           17 ???  (in launchservicesd)  load address
+    + !                           +             16 ???  (in launchservicesd)  load address
+    + !                           +             ! 16 CFBasicHashRemoveValue  (in CoreFoundation) + 260
+    + !                           +             !   15 ___CFBasicHashFindBucket_Linear  (in CoreFoundation) + 300
+    + !                           +             !   : 15 CFEqual  (in CoreFoundation) + 588
+    + !                           +             !   1 ___CFBasicHashFindBucket_Linear  (in CoreFoundation) + 400
+    + !                           +             1 ???  (in launchservicesd)  load address
+    + !                           +               1 __CF_IS_OBJC  (in CoreFoundation) + 168
+    + !                           3 ???  (in launchservicesd)  load address
+    + !                             3 ???  (in launchservicesd)  load address
+    + !                               3 ???  (in launchservicesd)  load address
+    + !                                 3 std::locale::__global()  (in libc++.1.dylib) + 0
+    + 2 start_wqthread  (in libsystem_pthread.dylib) + 0
+    2120 Thread_5
+    + 2120 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   1385 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    +   722 _pthread_wqthread  (in libsystem_pthread.dylib) + 232
+    +   ! 722 _dispatch_worker_thread2  (in libdispatch.dylib) + 184
+    +   !   722 _dispatch_root_queue_drain  (in libdispatch.dylib) + 360
+    +   !     722 _dispatch_queue_override_invoke  (in libdispatch.dylib) + 848
+    +   !       722 _dispatch_queue_override_invoke.cold.3  (in libdispatch.dylib) + 32
+    +   !         722 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +   !           722 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    +   !             699 ???  (in launchservicesd)  load address
+    +   !             : 699 xpc_connection_send_notification  (in libxpc.dylib) + 64
+    +   !             :   699 _xpc_connection_pack_message  (in libxpc.dylib) + 128
+    +   !             :     313 _xpc_serializer_pack  (in libxpc.dylib) + 160
+    +   !             :     | 313 _xpc_serializer_apply  (in libxpc.dylib) + 300
+    +   !             :     |   313 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    +   !             :     |     313 _xpc_dictionary_apply_f_apply  (in libxpc.dylib) + 48
+    +   !             :     |       313 xpc_array_apply_f  (in libxpc.dylib) + 72
+    +   !             :     |         313 _xpc_serializer_apply  (in libxpc.dylib) + 300
+    +   !             :     |           313 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    +   !             :     |             313 _xpc_dictionary_apply_f_apply  (in libxpc.dylib) + 48
+    +   !             :     |               298 _xpc_serializer_apply  (in libxpc.dylib) + 300
+    +   !             :     |               + 296 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    +   !             :     |               + ! 293 _xpc_dictionary_apply_f_apply  (in libxpc.dylib) + 48
+    +   !             :     |               + ! : 281 xpc_array_apply_f  (in libxpc.dylib) + 72
+    +   !             :     |               + ! : | 280 _xpc_serializer_apply  (in libxpc.dylib) + 300
+    +   !             :     |               + ! : | + 280 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    +   !             :     |               + ! : | +   278 _xpc_dictionary_apply_f_apply  (in libxpc.dylib) + 48
+    +   !             :     |               + ! : | +   ! 278 _platform_strlen  (in libsystem_platform.dylib) + 52
+    +   !             :     |               + ! : | +   2 _xpc_dictionary_apply_f_apply  (in libxpc.dylib) + 36
+    +   !             :     |               + ! : | 1 object_getClass  (in libobjc.A.dylib) + 28
+    +   !             :     |               + ! : 8 _platform_strlen  (in libsystem_platform.dylib) + 52,64  [,]
+    +   !             :     |               + ! : 3 _xpc_serializer_dictionary_apply  (in libxpc.dylib) + 52
+    +   !             :     |               + ! : 1 _xpc_serializer_apply  (in libxpc.dylib) + 300
+    +   !             :     |               + ! :   1 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    +   !             :     |               + ! :     1 _xpc_dictionary_apply_f_apply  (in libxpc.dylib) + 48
+    +   !             :     |               + ! :       1 _platform_strlen  (in libsystem_platform.dylib) + 52
+    +   !             :     |               + ! 3 _xpc_dictionary_node_get_key  (in libxpc.dylib) + 32
+    +   !             :     |               + 2 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 156
+    +   !             :     |               15 _xpc_serializer_apply  (in libxpc.dylib) + 180
+    +   !             :     198 _xpc_serializer_pack  (in libxpc.dylib) + 732
+    +   !             :     | 198 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    +   !             :     |   198 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    +   !             :     |     198 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 316
+    +   !             :     |       198 _xpc_array_serialize  (in libxpc.dylib) + 404
+    +   !             :     |         198 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    +   !             :     |           198 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    +   !             :     |             149 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 316
+    +   !             :     |             + 149 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    +   !             :     |             +   149 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    +   !             :     |             +     104 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 316
+    +   !             :     |             +     ! 65 _xpc_array_serialize  (in libxpc.dylib) + 404
+    +   !             :     |             +     ! : 57 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    +   !             :     |             +     ! : | 57 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    +   !             :     |             +     ! : |   53 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 316
+    +   !             :     |             +     ! : |   + 53 _xpc_array_serialize  (in libxpc.dylib) + 404
+    +   !             :     |             +     ! : |   +   53 _xpc_string_serialize  (in libxpc.dylib) + 88
+    +   !             :     |             +     ! : |   +     53 _platform_memmove  (in libsystem_platform.dylib) + 444
+    +   !             :     |             +     ! : |   4 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 292
+    +   !             :     |             +     ! : 7 _xpc_string_serialize  (in libxpc.dylib) + 108
+    +   !             :     |             +     ! : | 7 _platform_memset  (in libsystem_platform.dylib) + 208
+    +   !             :     |             +     ! : 1 _xpc_string_serialize  (in libxpc.dylib) + 56
+    +   !             :     |             +     ! :   1 _xpc_serializer_append  (in libxpc.dylib) + 212
+    +   !             :     |             +     ! 24 _xpc_dictionary_serialize  (in libxpc.dylib) + 192
+    +   !             :     |             +     ! 12 _xpc_string_serialize  (in libxpc.dylib) + 0
+    +   !             :     |             +     ! 3 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    +   !             :     |             +     !   3 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    +   !             :     |             +     !     3 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 292,284  [,]
+    +   !             :     |             +     25 _platform_strlen  (in libsystem_platform.dylib) + 52,16  [,]
+    +   !             :     |             +     8 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 80
+    +   !             :     |             +     ! 5 _platform_memmove  (in libsystem_platform.dylib) + 420
+    +   !             :     |             +     ! 3 _platform_memset  (in libsystem_platform.dylib) + 196
+    +   !             :     |             +     7 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 292
+    +   !             :     |             +     4 _xpc_date_serialize  (in libxpc.dylib) + 8
+    +   !             :     |             +     1 _xpc_string_serialize  (in libxpc.dylib) + 112
+    +   !             :     |             25 _platform_strlen  (in libsystem_platform.dylib) + 52
+    +   !             :     |             24 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 336
+    +   !             :     188 _xpc_serializer_pack  (in libxpc.dylib) + 116
+    +   !             :       188 _xpc_is_cyclic  (in libxpc.dylib) + 88
+    +   !             :         188 _xpc_collection_apply_f  (in libxpc.dylib) + 268
+    +   !             :           188 xpc_dictionary_apply  (in libxpc.dylib) + 132
+    +   !             :             188 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    +   !             :               188 _xpc_dictionary_apply_apply  (in libxpc.dylib) + 60
+    +   !             :                 188 _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+    +   !             :                   188 _xpc_collection_apply_f  (in libxpc.dylib) + 168
+    +   !             :                     188 xpc_array_apply  (in libxpc.dylib) + 100
+    +   !             :                       188 _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+    +   !             :                         188 _xpc_collection_apply_f  (in libxpc.dylib) + 268
+    +   !             :                           188 xpc_dictionary_apply  (in libxpc.dylib) + 132
+    +   !             :                             185 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    +   !             :                             + 185 _xpc_dictionary_apply_apply  (in libxpc.dylib) + 60
+    +   !             :                             +   183 _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+    +   !             :                             +   ! 183 _xpc_collection_apply_f  (in libxpc.dylib) + 268
+    +   !             :                             +   !   181 xpc_dictionary_apply  (in libxpc.dylib) + 132
+    +   !             :                             +   !   : 181 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    +   !             :                             +   !   :   181 _xpc_dictionary_apply_apply  (in libxpc.dylib) + 60
+    +   !             :                             +   !   :     181 _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+    +   !             :                             +   !   :       177 _xpc_collection_apply_f  (in libxpc.dylib) + 168
+    +   !             :                             +   !   :       | 177 xpc_array_apply  (in libxpc.dylib) + 100
+    +   !             :                             +   !   :       |   177 _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+    +   !             :                             +   !   :       |     173 _xpc_collection_apply_f  (in libxpc.dylib) + 32
+    +   !             :                             +   !   :       |     2 _xpc_collection_apply_f  (in libxpc.dylib) + 268
+    +   !             :                             +   !   :       |     + 2 xpc_dictionary_apply  (in libxpc.dylib) + 132
+    +   !             :                             +   !   :       |     +   2 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    +   !             :                             +   !   :       |     +     2 _xpc_dictionary_apply_apply  (in libxpc.dylib) + 60
+    +   !             :                             +   !   :       |     +       2 _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+    +   !             :                             +   !   :       |     +         2 _xpc_collection_apply_f  (in libxpc.dylib) + 64
+    +   !             :                             +   !   :       |     2 object_getClass  (in libobjc.A.dylib) + 0
+    +   !             :                             +   !   :       3 object_getClass  (in libobjc.A.dylib) + 68
+    +   !             :                             +   !   :       1 _xpc_collection_apply_f  (in libxpc.dylib) + 72
+    +   !             :                             +   !   2 xpc_dictionary_apply  (in libxpc.dylib) + 32
+    +   !             :                             +   2 _xpc_is_cyclic_helper  (in libxpc.dylib) + 76
+    +   !             :                             3 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 156
+    +   !             23 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+    +   !               23 _xpc_dictionary_dispose  (in libxpc.dylib) + 48
+    +   !                 23 _xpc_dictionary_node_free  (in libxpc.dylib) + 80
+    +   !                   23 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+    +   !                     23 _xpc_array_dispose  (in libxpc.dylib) + 44
+    +   !                       23 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+    +   !                         23 _xpc_dictionary_dispose  (in libxpc.dylib) + 48
+    +   !                           23 _xpc_dictionary_node_free  (in libxpc.dylib) + 80
+    +   !                             21 objc_msgSendSuper2  (in libobjcMsgSend.dylib) + 0
+    +   !                             2 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+    +   !                               2 _xpc_dictionary_dispose  (in libxpc.dylib) + 48
+    +   !                                 2 objc_msgSend  (in libobjcMsgSend.dylib) + 24
+    +   13 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     12 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +     : 12 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +     :   11 _dispatch_lane_invoke  (in libdispatch.dylib) + 392
+    +     :   | 11 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+    +     :   |   11 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +     :   |     11 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    +     :   |       6 ???  (in launchservicesd)  load address
+    +     :   |       + 6 -[RBSAssertion acquireWithError:]  (in RunningBoardServices) + 168
+    +     :   |       +   5 -[RBSConnection acquireAssertion:error:]  (in RunningBoardServices) + 268
+    +     :   |       +   ! 5 -[RBSXPCMessage invokeOnConnection:withReturnClass:error:]  (in RunningBoardServices) + 32
+    +     :   |       +   !   5 -[RBSXPCMessage invokeOnConnection:withReturnCollectionClass:entryClass:error:]  (in RunningBoardServices) + 144
+    +     :   |       +   !     5 -[RBSXPCMessage sendToConnection:error:]  (in RunningBoardServices) + 344
+    +     :   |       +   !       3 xpc_connection_send_message_with_reply_sync  (in libxpc.dylib) + 328
+    +     :   |       +   !       : 3 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 60
+    +     :   |       +   !       :   3 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 548
+    +     :   |       +   !       :     3 mach_msg  (in libsystem_kernel.dylib) + 24
+    +     :   |       +   !       :       3 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480
+    +     :   |       +   !       :         3 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    +     :   |       +   !       2 xpc_connection_send_message_with_reply_sync  (in libxpc.dylib) + 600
+    +     :   |       +   !         2 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+    +     :   |       +   !           2 _xpc_serializer_dispose  (in libxpc.dylib) + 80
+    +     :   |       +   !             2 dispatch_release  (in libdispatch.dylib) + 152
+    +     :   |       +   !               2 _dispatch_dispose  (in libdispatch.dylib) + 256
+    +     :   |       +   !                 2 _xzm_xzone_madvise_freelist_chunk  (in libsystem_malloc.dylib) + 92
+    +     :   |       +   !                   2 madvise  (in libsystem_kernel.dylib) + 8
+    +     :   |       +   1 +[RBSXPCMessage messageForMethod:varguments:]  (in RunningBoardServices) + 0
+    +     :   |       3 ???  (in launchservicesd)  load address
+    +     :   |       + 3 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+    +     :   |       +   3 _xpc_dictionary_dispose  (in libxpc.dylib) + 48
+    +     :   |       +     3 _xpc_dictionary_node_free  (in libxpc.dylib) + 80
+    +     :   |       +       3 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+    +     :   |       +         3 _xpc_dictionary_dispose  (in libxpc.dylib) + 48
+    +     :   |       +           3 _xpc_dictionary_node_free  (in libxpc.dylib) + 80
+    +     :   |       +             3 object_getClass  (in libobjc.A.dylib) + 20
+    +     :   |       2 ???  (in launchservicesd)  load address
+    +     :   |         2 xpc_connection_send_notification  (in libxpc.dylib) + 120
+    +     :   |           2 _xpc_connection_enqueue  (in libxpc.dylib) + 204
+    +     :   |             2 dispatch_mach_send_with_result  (in libdispatch.dylib) + 52
+    +     :   |               2 _dispatch_mach_send_msg  (in libdispatch.dylib) + 392
+    +     :   |                 2 _dispatch_mach_send_drain  (in libdispatch.dylib) + 288
+    +     :   |                   2 _dispatch_mach_msg_send  (in libdispatch.dylib) + 892
+    +     :   |                     2 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    +     :   1 _dispatch_lane_invoke  (in libdispatch.dylib) + 448
+    +     :     1 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 664
+    +     :       1 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 196
+    +     :         1 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 216
+    +     :           1 __bsdthread_ctl  (in libsystem_kernel.dylib) + 8
+    +     1 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 688
+    +       1 _dispatch_event_loop_merge  (in libdispatch.dylib) + 160
+    +         1 _dispatch_mach_merge_msg  (in libdispatch.dylib) + 204
+    +           1 _dispatch_event_loop_poke  (in libdispatch.dylib) + 376
+    2120 Thread_6
+    + 2116 start_wqthread  (in libsystem_pthread.dylib) + 8
+    + ! 1916 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    + ! 176 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    + ! : 176 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    + ! :   176 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    + ! :     176 _dispatch_lane_invoke  (in libdispatch.dylib) + 392
+    + ! :       170 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    + ! :       | 166 _dispatch_mach_invoke  (in libdispatch.dylib) + 472
+    + ! :       | + 166 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    + ! :       | +   162 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 480
+    + ! :       | +   ! 162 _dispatch_client_callout4  (in libdispatch.dylib) + 16
+    + ! :       | +   !   162 _xpc_connection_mach_event  (in libxpc.dylib) + 1140
+    + ! :       | +   !     162 _xpc_connection_call_event_handler  (in libxpc.dylib) + 112
+    + ! :       | +   !       156 ???  (in launchservicesd)  load address
+    + ! :       | +   !       : 81 _dispatch_sync_f_slow  (in libdispatch.dylib) + 172
+    + ! :       | +   !       : | 57 _dispatch_sync_invoke_and_complete_recurse  (in libdispatch.dylib) + 64
+    + ! :       | +   !       : | + 57 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + ! :       | +   !       : | +   57 ???  (in launchservicesd)  load address
+    + ! :       | +   !       : | +     56 ???  (in launchservicesd)  load address
+    + ! :       | +   !       : | +     ! 53 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 276
+    + ! :       | +   !       : | +     ! : 53 _xzm_free_pac  (in libsystem_malloc.dylib) + 300
+    + ! :       | +   !       : | +     ! 3 xpc_connection_send_message  (in libxpc.dylib) + 176
+    + ! :       | +   !       : | +     !   3 _xpc_connection_enqueue  (in libxpc.dylib) + 204
+    + ! :       | +   !       : | +     !     3 _dispatch_mach_send_msg  (in libdispatch.dylib) + 0
+    + ! :       | +   !       : | +     1 ???  (in launchservicesd)  load address
+    + ! :       | +   !       : | +       1 ???  (in launchservicesd)  load address
+    + ! :       | +   !       : | +         1 xpc_array_apply  (in libxpc.dylib) + 100
+    + ! :       | +   !       : | +           1 ???  (in launchservicesd)  load address
+    + ! :       | +   !       : | +             1 _xpc_dictionary_look_up  (in libxpc.dylib) + 164
+    + ! :       | +   !       : | +               1 _xpc_dictionary_unpack_value_and_vend  (in libxpc.dylib) + 28
+    + ! :       | +   !       : | +                 1 _xpc_dictionary_unpack_value  (in libxpc.dylib) + 192
+    + ! :       | +   !       : | +                   1 _xpc_string_deserialize  (in libxpc.dylib) + 0
+    + ! :       | +   !       : | 24 _dispatch_sync_invoke_and_complete_recurse  (in libdispatch.dylib) + 88
+    + ! :       | +   !       : |   24 _dispatch_sync_complete_recurse  (in libdispatch.dylib) + 80
+    + ! :       | +   !       : |     24 _dispatch_waiter_wake  (in libdispatch.dylib) + 88
+    + ! :       | +   !       : |       24 _dispatch_event_loop_wake_owner  (in libdispatch.dylib) + 392
+    + ! :       | +   !       : |         24 kevent_id  (in libsystem_kernel.dylib) + 8
+    + ! :       | +   !       : 75 _dispatch_sync_f_slow  (in libdispatch.dylib) + 144
+    + ! :       | +   !       :   75 __DISPATCH_WAIT_FOR_QUEUE__  (in libdispatch.dylib) + 432
+    + ! :       | +   !       :     75 _dispatch_event_loop_wait_for_ownership  (in libdispatch.dylib) + 384
+    + ! :       | +   !       :       75 kevent_id  (in libsystem_kernel.dylib) + 8
+    + ! :       | +   !       6 CFRelease  (in CoreFoundation) + 4
+    + ! :       | +   4 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 652
+    + ! :       | +     4 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 196
+    + ! :       | +       4 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 196
+    + ! :       | +         4 _dispatch_event_loop_drain  (in libdispatch.dylib) + 368
+    + ! :       | +           4 __bzero  (in libsystem_platform.dylib) + 32
+    + ! :       | 4 _dispatch_source_invoke  (in libdispatch.dylib) + 848
+    + ! :       |   4 _dispatch_source_latch_and_call  (in libdispatch.dylib) + 392
+    + ! :       |     4 _dispatch_continuation_pop  (in libdispatch.dylib) + 596
+    + ! :       |       4 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + ! :       |         4 ???  (in launchservicesd)  load address
+    + ! :       |           4 ???  (in launchservicesd)  load address
+    + ! :       |             4 ???  (in launchservicesd)  load address
+    + ! :       |               2 ???  (in launchservicesd)  load address
+    + ! :       |               ! 2 xpc_dictionary_set_string  (in libxpc.dylib) + 60
+    + ! :       |               !   2 _xpc_dictionary_insert  (in libxpc.dylib) + 80
+    + ! :       |               !     2 _hash_bucket  (in libxpc.dylib) + 48
+    + ! :       |               1 ???  (in launchservicesd)  load address
+    + ! :       |               ! 1 CFGetTypeID  (in CoreFoundation) + 312
+    + ! :       |               1 ???  (in launchservicesd)  load address
+    + ! :       |                 1 ???  (in launchservicesd)  load address
+    + ! :       |                   1 __CFStringHash  (in CoreFoundation) + 232
+    + ! :       6 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 744
+    + ! :         6 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + ! :           6 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    + ! :             3 ???  (in launchservicesd)  load address
+    + ! :             + 2 xpc_connection_send_notification  (in libxpc.dylib) + 120
+    + ! :             + ! 2 _xpc_connection_enqueue  (in libxpc.dylib) + 204
+    + ! :             + !   2 dispatch_mach_send_with_result  (in libdispatch.dylib) + 52
+    + ! :             + !     2 _dispatch_mach_send_msg  (in libdispatch.dylib) + 392
+    + ! :             + !       2 _dispatch_mach_send_drain  (in libdispatch.dylib) + 288
+    + ! :             + !         2 _dispatch_mach_msg_send  (in libdispatch.dylib) + 892
+    + ! :             + !           2 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    + ! :             + 1 xpc_connection_send_notification  (in libxpc.dylib) + 64
+    + ! :             +   1 _xpc_connection_pack_message  (in libxpc.dylib) + 128
+    + ! :             +     1 _xpc_serializer_pack  (in libxpc.dylib) + 224
+    + ! :             +       1 dispatch_mach_msg_create  (in libdispatch.dylib) + 152
+    + ! :             +         1 _os_object_alloc_realized  (in libdispatch.dylib) + 32
+    + ! :             +           1 class_createInstance  (in libobjc.A.dylib) + 76
+    + ! :             +             1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 768
+    + ! :             3 ???  (in launchservicesd)  load address
+    + ! :               3 -[RBSAssertion acquireWithError:]  (in RunningBoardServices) + 168
+    + ! :                 3 -[RBSConnection acquireAssertion:error:]  (in RunningBoardServices) + 268
+    + ! :                   3 -[RBSXPCMessage invokeOnConnection:withReturnClass:error:]  (in RunningBoardServices) + 32
+    + ! :                     3 -[RBSXPCMessage invokeOnConnection:withReturnCollectionClass:entryClass:error:]  (in RunningBoardServices) + 144
+    + ! :                       3 -[RBSXPCMessage sendToConnection:error:]  (in RunningBoardServices) + 344
+    + ! :                         3 xpc_connection_send_message_with_reply_sync  (in libxpc.dylib) + 328
+    + ! :                           3 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 60
+    + ! :                             2 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 548
+    + ! :                             ! 2 mach_msg  (in libsystem_kernel.dylib) + 24
+    + ! :                             !   2 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480
+    + ! :                             !     2 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    + ! :                             1 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 888
+    + ! 24 _pthread_wqthread  (in libsystem_pthread.dylib) + 232
+    + !   24 _dispatch_worker_thread2  (in libdispatch.dylib) + 184
+    + !     24 _dispatch_root_queue_drain  (in libdispatch.dylib) + 708
+    + !       24 <deduplicated_symbol>  (in libdispatch.dylib) + 28
+    + !         24 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + !           24 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    + !             24 ???  (in launchservicesd)  load address
+    + !               24 xpc_connection_send_notification  (in libxpc.dylib) + 64
+    + !                 24 _xpc_connection_pack_message  (in libxpc.dylib) + 128
+    + !                   12 _xpc_serializer_pack  (in libxpc.dylib) + 732
+    + !                   | 12 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    + !                   |   12 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !                   |     12 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 316
+    + !                   |       12 _xpc_array_serialize  (in libxpc.dylib) + 404
+    + !                   |         12 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    + !                   |           12 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !                   |             12 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 316
+    + !                   |               12 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    + !                   |                 12 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !                   |                   8 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 316
+    + !                   |                   + 5 _xpc_array_serialize  (in libxpc.dylib) + 404
+    + !                   |                   + ! 4 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    + !                   |                   + ! : 3 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 128,156,...  [,,...]
+    + !                   |                   + ! : 1 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !                   |                   + ! :   1 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 316
+    + !                   |                   + ! :     1 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    + !                   |                   + ! :       1 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !                   |                   + ! :         1 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 316
+    + !                   |                   + ! :           1 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    + !                   |                   + ! :             1 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !                   |                   + ! :               1 _platform_strlen  (in libsystem_platform.dylib) + 52
+    + !                   |                   + ! 1 _xpc_string_serialize  (in libxpc.dylib) + 88
+    + !                   |                   + !   1 _xpc_serializer_append  (in libxpc.dylib) + 72
+    + !                   |                   + 3 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    + !                   |                   +   3 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !                   |                   +     3 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 316
+    + !                   |                   +       2 _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+    + !                   |                   +       : 2 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !                   |                   +       :   1 _platform_strlen  (in libsystem_platform.dylib) + 52
+    + !                   |                   +       :   1 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 316
+    + !                   |                   +       :     1 _xpc_string_serialize  (in libxpc.dylib) + 108
+    + !                   |                   +       :       1 _xpc_serializer_append  (in libxpc.dylib) + 240
+    + !                   |                   +       1 _xpc_uint64_serialize  (in libxpc.dylib) + 88
+    + !                   |                   +         1 _platform_memmove  (in libsystem_platform.dylib) + 12
+    + !                   |                   3 _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 44,292  [,]
+    + !                   |                   1 _platform_strlen  (in libsystem_platform.dylib) + 52
+    + !                   6 _xpc_serializer_pack  (in libxpc.dylib) + 116
+    + !                   | 6 _xpc_is_cyclic  (in libxpc.dylib) + 88
+    + !                   |   6 _xpc_collection_apply_f  (in libxpc.dylib) + 268
+    + !                   |     6 xpc_dictionary_apply  (in libxpc.dylib) + 132
+    + !                   |       6 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !                   |         6 _xpc_dictionary_apply_apply  (in libxpc.dylib) + 60
+    + !                   |           6 _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+    + !                   |             6 _xpc_collection_apply_f  (in libxpc.dylib) + 168
+    + !                   |               6 xpc_array_apply  (in libxpc.dylib) + 100
+    + !                   |                 6 _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+    + !                   |                   6 _xpc_collection_apply_f  (in libxpc.dylib) + 268
+    + !                   |                     6 xpc_dictionary_apply  (in libxpc.dylib) + 132
+    + !                   |                       6 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !                   |                         6 _xpc_dictionary_apply_apply  (in libxpc.dylib) + 60
+    + !                   |                           6 _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+    + !                   |                             6 _xpc_collection_apply_f  (in libxpc.dylib) + 268
+    + !                   |                               6 xpc_dictionary_apply  (in libxpc.dylib) + 132
+    + !                   |                                 5 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !                   |                                 + 4 _xpc_dictionary_apply_apply  (in libxpc.dylib) + 60
+    + !                   |                                 + ! 4 _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+    + !                   |                                 + !   2 _xpc_collection_apply_f  (in libxpc.dylib) + 168
+    + !                   |                                 + !   : 2 xpc_array_apply  (in libxpc.dylib) + 100
+    + !                   |                                 + !   :   2 _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+    + !                   |                                 + !   :     2 _xpc_collection_apply_f  (in libxpc.dylib) + 268
+    + !                   |                                 + !   :       2 xpc_dictionary_apply  (in libxpc.dylib) + 132
+    + !                   |                                 + !   :         1 _xpc_dictionary_apply_apply  (in libxpc.dylib) + 0
+    + !                   |                                 + !   :         1 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !                   |                                 + !   :           1 _xpc_dictionary_apply_apply  (in libxpc.dylib) + 60
+    + !                   |                                 + !   :             1 _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+    + !                   |                                 + !   :               1 _xpc_collection_apply_f  (in libxpc.dylib) + 168
+    + !                   |                                 + !   :                 1 xpc_array_apply  (in libxpc.dylib) + 40
+    + !                   |                                 + !   1 _xpc_collection_apply_f  (in libxpc.dylib) + 268
+    + !                   |                                 + !   : 1 xpc_dictionary_apply  (in libxpc.dylib) + 132
+    + !                   |                                 + !   :   1 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 180
+    + !                   |                                 + !   1 object_getClass  (in libobjc.A.dylib) + 68
+    + !                   |                                 + 1 _xpc_dictionary_apply_apply  (in libxpc.dylib) + 64
+    + !                   |                                 1 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 164
+    + !                   6 _xpc_serializer_pack  (in libxpc.dylib) + 160
+    + !                     6 _xpc_serializer_apply  (in libxpc.dylib) + 300
+    + !                       6 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !                         6 _xpc_dictionary_apply_f_apply  (in libxpc.dylib) + 48
+    + !                           6 xpc_array_apply_f  (in libxpc.dylib) + 72
+    + !                             6 _xpc_serializer_apply  (in libxpc.dylib) + 300
+    + !                               6 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !                                 6 _xpc_dictionary_apply_f_apply  (in libxpc.dylib) + 48
+    + !                                   5 _xpc_serializer_apply  (in libxpc.dylib) + 300
+    + !                                   + 5 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !                                   +   5 _xpc_dictionary_apply_f_apply  (in libxpc.dylib) + 48
+    + !                                   +     2 _xpc_serializer_apply  (in libxpc.dylib) + 300
+    + !                                   +     ! 1 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    + !                                   +     ! : 1 _xpc_dictionary_apply_f_apply  (in libxpc.dylib) + 48
+    + !                                   +     ! :   1 _platform_strlen  (in libsystem_platform.dylib) + 52
+    + !                                   +     ! 1 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 128
+    + !                                   +     2 object_getClass  (in libobjc.A.dylib) + 52
+    + !                                   +     1 _platform_strlen  (in libsystem_platform.dylib) + 52
+    + !                                   1 _xpc_serializer_apply  (in libxpc.dylib) + 240
+    + 3 start_wqthread  (in libsystem_pthread.dylib) + 0
+    + 1 ???  (in <unknown binary>)
+    +   1 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    1912 Thread_7
+    + 1912 start_wqthread  (in libsystem_pthread.dylib) + 8
+    +   1895 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    +   17 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    +     17 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    +       17 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    +         17 _dispatch_lane_invoke  (in libdispatch.dylib) + 392
+    +           17 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    +             11 _dispatch_mach_invoke  (in libdispatch.dylib) + 472
+    +             : 11 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    +             :   11 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 480
+    +             :     11 _dispatch_client_callout4  (in libdispatch.dylib) + 16
+    +             :       11 _xpc_connection_mach_event  (in libxpc.dylib) + 1140
+    +             :         11 _xpc_connection_call_event_handler  (in libxpc.dylib) + 112
+    +             :           11 ???  (in launchservicesd)  load address
+    +             :             8 _dispatch_sync_f_slow  (in libdispatch.dylib) + 144
+    +             :             | 8 __DISPATCH_WAIT_FOR_QUEUE__  (in libdispatch.dylib) + 432
+    +             :             |   8 _dispatch_event_loop_wait_for_ownership  (in libdispatch.dylib) + 384
+    +             :             |     8 kevent_id  (in libsystem_kernel.dylib) + 8
+    +             :             3 _dispatch_sync_f_slow  (in libdispatch.dylib) + 172
+    +             :               3 _dispatch_sync_invoke_and_complete_recurse  (in libdispatch.dylib) + 64
+    +             :                 3 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +             :                   3 ???  (in launchservicesd)  load address
+    +             :                     3 ???  (in launchservicesd)  load address
+    +             :                       3 ???  (in launchservicesd)  load address
+    +             :                         3 xpc_array_apply  (in libxpc.dylib) + 100
+    +             :                           3 ???  (in launchservicesd)  load address
+    +             :                             3 ???  (in launchservicesd)  load address
+    +             :                               3 ???  (in launchservicesd)  load address
+    +             :                                 3 ???  (in launchservicesd)  load address
+    +             :                                   3 ???  (in launchservicesd)  load address
+    +             :                                     3 _CFXPCCreateXPCObjectFromCFObject  (in CoreFoundation) + 640
+    +             :                                       3 _xzm_xzone_madvise_freelist_chunk  (in libsystem_malloc.dylib) + 92
+    +             :                                         3 madvise  (in libsystem_kernel.dylib) + 8
+    +             6 _dispatch_source_invoke  (in libdispatch.dylib) + 848
+    +               6 _dispatch_source_latch_and_call  (in libdispatch.dylib) + 392
+    +                 6 _dispatch_continuation_pop  (in libdispatch.dylib) + 596
+    +                   6 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    +                     6 ???  (in launchservicesd)  load address
+    +                       6 ???  (in launchservicesd)  load address
+    +                         3 ???  (in launchservicesd)  load address
+    +                         | 2 ???  (in launchservicesd)  load address
+    +                         | + 2 ???  (in launchservicesd)  load address
+    +                         | +   2 ???  (in launchservicesd)  load address
+    +                         | +     2 ???  (in launchservicesd)  load address
+    +                         | +       2 ???  (in launchservicesd)  load address
+    +                         | +         2 CFArrayGetFirstIndexOfValue  (in CoreFoundation) + 128
+    +                         | +           2 __CF_IS_OBJC  (in CoreFoundation) + 244
+    +                         | 1 ???  (in launchservicesd)  load address
+    +                         |   1 ???  (in launchservicesd)  load address
+    +                         |     1 ???  (in launchservicesd)  load address
+    +                         |       1 +[OSLaunchdJob copyJobsLoadedByCoalition:error:]  (in AppServerSupport) + 76
+    +                         |         1 _xpc_interface_routine  (in libxpc.dylib) + 248
+    +                         |           1 _xpc_pipe_routine  (in libxpc.dylib) + 820
+    +                         |             1 xpc_receive_mach_msg  (in libxpc.dylib) + 500
+    +                         |               1 _xpc_payload_create_from_mach_msg  (in libxpc.dylib) + 68
+    +                         |                 1 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 344
+    +                         2 ???  (in launchservicesd)  load address
+    +                         | 2 ???  (in launchservicesd)  load address
+    +                         |   2 ???  (in launchservicesd)  load address
+    +                         |     2 ???  (in launchservicesd)  load address
+    +                         |       2 ???  (in launchservicesd)  load address
+    +                         |         1 ???  (in launchservicesd)  load address
+    +                         |         + 1 ???  (in launchservicesd)  load address
+    +                         |         +   1 __CFStringHash  (in CoreFoundation) + 20
+    +                         |         1 ???  (in launchservicesd)  load address
+    +                         |           1 -[__NSDictionaryM objectForKey:]  (in CoreFoundation) + 164
+    +                         |             1 -[__NSCFString isEqual:]  (in CoreFoundation) + 284
+    +                         |               1 __CFStringEqual  (in CoreFoundation) + 224
+    +                         1 ???  (in launchservicesd)  load address
+    +                           1 ???  (in launchservicesd)  load address
+    +                             1 ???  (in launchservicesd)  load address
+    +                               1 ???  (in launchservicesd)  load address
+    +                                 1 _xpc_dictionary_copy  (in libxpc.dylib) + 88
+    +                                   1 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    +                                     1 _xpc_dictionary_copy_apply  (in libxpc.dylib) + 36
+    +                                       1 _xpc_dictionary_copy  (in libxpc.dylib) + 88
+    +                                         1 _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+    +                                           1 _xpc_dictionary_insert  (in libxpc.dylib) + 640
+    243 Thread_8
+    + 228 start_wqthread  (in libsystem_pthread.dylib) + 8
+    + ! 199 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    + ! : 193 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    + ! : | 193 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    + ! : |   193 _dispatch_lane_invoke  (in libdispatch.dylib) + 392
+    + ! : |     100 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    + ! : |     + 100 _dispatch_mach_invoke  (in libdispatch.dylib) + 472
+    + ! : |     +   100 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    + ! : |     +     98 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 480
+    + ! : |     +     ! 98 _dispatch_client_callout4  (in libdispatch.dylib) + 16
+    + ! : |     +     !   98 _xpc_connection_mach_event  (in libxpc.dylib) + 1140
+    + ! : |     +     !     98 _xpc_connection_call_event_handler  (in libxpc.dylib) + 112
+    + ! : |     +     !       98 ???  (in launchservicesd)  load address
+    + ! : |     +     !         96 _dispatch_sync_f_slow  (in libdispatch.dylib) + 144
+    + ! : |     +     !         : 96 __DISPATCH_WAIT_FOR_QUEUE__  (in libdispatch.dylib) + 432
+    + ! : |     +     !         :   96 _dispatch_event_loop_wait_for_ownership  (in libdispatch.dylib) + 384
+    + ! : |     +     !         :     96 kevent_id  (in libsystem_kernel.dylib) + 8
+    + ! : |     +     !         2 _dispatch_lane_barrier_sync_invoke_and_complete  (in libdispatch.dylib) + 56
+    + ! : |     +     !           2 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + ! : |     +     !             2 ???  (in launchservicesd)  load address
+    + ! : |     +     !               2 ???  (in launchservicesd)  load address
+    + ! : |     +     !                 2 xpc_connection_send_message  (in libxpc.dylib) + 136
+    + ! : |     +     !                   2 _xpc_connection_pack_message  (in libxpc.dylib) + 128
+    + ! : |     +     !                     2 _xpc_serializer_pack  (in libxpc.dylib) + 224
+    + ! : |     +     !                       2 dispatch_mach_msg_create  (in libdispatch.dylib) + 152
+    + ! : |     +     !                         2 _os_object_alloc_realized  (in libdispatch.dylib) + 32
+    + ! : |     +     !                           2 class_createInstance  (in libobjc.A.dylib) + 76
+    + ! : |     +     !                             2 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 768
+    + ! : |     +     2 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 500
+    + ! : |     +       2 dispatch_release  (in libdispatch.dylib) + 152
+    + ! : |     +         2 _dispatch_dispose  (in libdispatch.dylib) + 256
+    + ! : |     +           2 _xzm_free_pac  (in libsystem_malloc.dylib) + 356
+    + ! : |     93 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 948
+    + ! : |       93 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + ! : |         93 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    + ! : |           89 ???  (in launchservicesd)  load address
+    + ! : |           ! 89 SecCodeCheckValidityWithErrors  (in Security) + 136
+    + ! : |           !   89 Security::CodeSigning::SecCode::checkValidity(unsigned int)  (in Security) + 320
+    + ! : |           !     45 Security::CodeSigning::SecStaticCode::validateNonResourceComponents()  (in Security) + 24
+    + ! : |           !     : 24 Security::CodeSigning::SecStaticCode::validateDirectory()  (in Security) + 1732
+    + ! : |           !     : | 24 SecTrustEvaluateInternal  (in Security) + 48
+    + ! : |           !     : |   24 SecTrustEvaluateIfNecessary  (in Security) + 220
+    + ! : |           !     : |     24 _dispatch_lane_barrier_sync_invoke_and_complete  (in libdispatch.dylib) + 56
+    + ! : |           !     : |       24 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + ! : |           !     : |         24 __SecTrustEvaluateIfNecessary_block_invoke  (in Security) + 288
+    + ! : |           !     : |           24 _os_activity_initiate_impl  (in libsystem_trace.dylib) + 64
+    + ! : |           !     : |             24 __SecTrustEvaluateIfNecessary_block_invoke_2  (in Security) + 116
+    + ! : |           !     : |               24 SecOSStatusWith  (in Security) + 40
+    + ! : |           !     : |                 24 __SecTrustEvaluateIfNecessary_block_invoke_3  (in Security) + 508
+    + ! : |           !     : |                   24 securityd_send_sync_and_do  (in Security) + 88
+    + ! : |           !     : |                     24 security_fw_send_message_with_reply_sync_inner  (in Security) + 92
+    + ! : |           !     : |                       24 xpc_connection_send_message_with_reply_sync  (in libxpc.dylib) + 328
+    + ! : |           !     : |                         24 dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 60
+    + ! : |           !     : |                           24 _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 548
+    + ! : |           !     : |                             24 mach_msg  (in libsystem_kernel.dylib) + 24
+    + ! : |           !     : |                               24 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480
+    + ! : |           !     : |                                 24 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    + ! : |           !     : 21 Security::CodeSigning::SecStaticCode::validateDirectory()  (in Security) + 1028
+    + ! : |           !     :   21 CMSDecoderCopySignerStatus  (in Security) + 196
+    + ! : |           !     :     17 SecCmsSignedDataVerifySignerInfo_internal  (in Security) + 596
+    + ! : |           !     :     + 17 VFY_VerifyAll  (in Security) + 204
+    + ! : |           !     :     +   17 SecKeyVerifySignature  (in Security) + 276
+    + ! : |           !     :     +     17 SecKeyRunAlgorithmAndCopyResult  (in Security) + 1132
+    + ! : |           !     :     +       17 SecKeyCopyDigestForMessage  (in Security) + 184
+    + ! : |           !     :     +         17 PerformWithCFDataBuffer  (in Security) + 200
+    + ! : |           !     :     +           17 PerformWithBuffer  (in Security) + 144
+    + ! : |           !     :     +             17 __PerformWithBufferAndClear_block_invoke  (in Security) + 40
+    + ! : |           !     :     +               17 __PerformWithCFDataBuffer_block_invoke  (in Security) + 92
+    + ! : |           !     :     +                 17 __SecKeyCopyDigestForMessage_block_invoke  (in Security) + 92
+    + ! : |           !     :     +                   17 SecKeyRunAlgorithmAndCopyResult  (in Security) + 1132
+    + ! : |           !     :     +                     17 SecKeyAlgorithmAdaptorCopyResult_Verify_RSASignatureDigestPKCS1v15SHA256  (in Security) + 108
+    + ! : |           !     :     +                       17 SecKeyRSAVerifyAdaptorCopyResult  (in Security) + 88
+    + ! : |           !     :     +                         17 SecKeyRunAlgorithmAndCopyResult  (in Security) + 1132
+    + ! : |           !     :     +                           17 SecKeyAlgorithmAdaptorCopyBigEndianToCCUnit  (in Security) + 280
+    + ! : |           !     :     +                             17 PerformWithBigEndianToCCUnit  (in Security) + 168
+    + ! : |           !     :     +                               17 PerformWithCFDataBuffer  (in Security) + 200
+    + ! : |           !     :     +                                 17 PerformWithBuffer  (in Security) + 144
+    + ! : |           !     :     +                                   17 __PerformWithBufferAndClear_block_invoke  (in Security) + 40
+    + ! : |           !     :     +                                     17 __PerformWithCFDataBuffer_block_invoke  (in Security) + 92
+    + ! : |           !     :     +                                       17 __SecKeyAlgorithmAdaptorCopyBigEndianToCCUnit_block_invoke  (in Security) + 36
+    + ! : |           !     :     +                                         17 SecKeyRunAlgorithmAndCopyResult  (in Security) + 276
+    + ! : |           !     :     +                                           12 SecRSAPublicKeyCopyOperationResult  (in Security) + 300
+    + ! : |           !     :     +                                           ! 12 CFDataSetLength  (in CoreFoundation) + 136
+    + ! : |           !     :     +                                           !   12 __CFDataGrow  (in CoreFoundation) + 384
+    + ! : |           !     :     +                                           !     12 malloc_type_zone_realloc  (in libsystem_malloc.dylib) + 0
+    + ! : |           !     :     +                                           5 SecRSAPublicKeyCopyOperationResult  (in Security) + 336
+    + ! : |           !     :     +                                             5 ccrsa_pub_crypt  (in libcorecrypto.dylib) + 128
+    + ! : |           !     :     +                                               5 ccrsa_pub_crypt_ws  (in libcorecrypto.dylib) + 212
+    + ! : |           !     :     +                                                 5 cczp_power_fast_ws  (in libcorecrypto.dylib) + 152
+    + ! : |           !     :     +                                                   5 cczp_mm_sqr_ws  (in libcorecrypto.dylib) + 120
+    + ! : |           !     :     +                                                     5 ccn_addmul1_asm  (in libcorecrypto.dylib) + 180
+    + ! : |           !     :     4 PORT_FreeArena  (in Security) + 0
+    + ! : |           !     44 Security::CodeSigning::SecStaticCode::validateNonResourceComponents()  (in Security) + 112
+    + ! : |           !       23 Security::CodeSigning::ProcessDynamicCode::component(unsigned int, int)  (in Security) + 60
+    + ! : |           !       | 23 Security::CodeSigning::PidDiskRep::fetchData()  (in Security) + 92
+    + ! : |           !       |   23 xpc_connection_resume  (in libxpc.dylib) + 104
+    + ! : |           !       |     23 _xpc_connection_activate_if_needed  (in libxpc.dylib) + 548
+    + ! : |           !       |       23 _xpc_connection_init  (in libxpc.dylib) + 444
+    + ! : |           !       |         23 _xpc_connection_bootstrap_look_up_slow  (in libxpc.dylib) + 408
+    + ! : |           !       |           21 _xpc_look_up_endpoint  (in libxpc.dylib) + 168
+    + ! : |           !       |           + 21 xpc_dictionary_set_uint64  (in libxpc.dylib) + 60
+    + ! : |           !       |           +   21 _platform_strlen  (in libsystem_platform.dylib) + 64
+    + ! : |           !       |           2 _xpc_look_up_endpoint  (in libxpc.dylib) + 328
+    + ! : |           !       |             2 _xpc_interface_routine  (in libxpc.dylib) + 248
+    + ! : |           !       |               2 _xpc_pipe_routine  (in libxpc.dylib) + 836
+    + ! : |           !       |                 2 dispatch_release  (in libdispatch.dylib) + 152
+    + ! : |           !       |                   2 _dispatch_dispose  (in libdispatch.dylib) + 232
+    + ! : |           !       |                     2 objc_destructInstance  (in libobjc.A.dylib) + 44
+    + ! : |           !       |                       2 objc_destructInstance_nonnull_realized(objc_object*)  (in libobjc.A.dylib) + 152
+    + ! : |           !       |                         2 objc_object::sidetable_clearDeallocating()  (in libobjc.A.dylib) + 96
+    + ! : |           !       |                           2 objc::DenseMapBase<objc::DenseMap<DisguisedPtr<objc_object const>, unsigned long, (anonymous namespace)::RefcountMapValuePurgeable, objc::DenseMapInfo<DisguisedPtr<objc_object const>>, objc::detail::DenseMapPair<DisguisedPtr<objc_object const>, unsigned long>>, DisguisedPtr<objc_object const>, unsigned long, (anonymous namespace)::RefcountMapValuePurgeable, objc::DenseMapInfo<DisguisedPtr<objc_object const>>, objc::detail::DenseMapPair<DisguisedPtr<objc_object const>, unsigned long>>::find(DisguisedPtr<objc_object const> const&)  (in libobjc.A.dylib) + 36
+    + ! : |           !       |                             2 objc::DenseMapBase<objc::DenseMap<DisguisedPtr<objc_object const>, unsigned long, (anonymous namespace)::RefcountMapValuePurgeable, objc::DenseMapInfo<DisguisedPtr<objc_object const>>, objc::detail::DenseMapPair<DisguisedPtr<objc_object const>, unsigned long>>, DisguisedPtr<objc_object const>, unsigned long, (anonymous namespace)::RefcountMapValuePurgeable, objc::DenseMapInfo<DisguisedPtr<objc_object const>>, objc::detail::DenseMapPair<DisguisedPtr<objc_object const>, unsigned long>>::LookupBucketFor<DisguisedPtr<objc_object const>>(DisguisedPtr<objc_object const> const&, objc::detail::DenseMapPair<DisguisedPtr<objc_object const>, unsigned long>*&)  (in libobjc.A.dylib) + 52
+    + ! : |           !       21 Security::CodeSigning::EmbeddedSignatureBlob::component(unsigned int) const  (in Security) + 0
+    + ! : |           4 ???  (in launchservicesd)  load address
+    + ! : |             4 SecCodeCopyGuestWithAttributes  (in Security) + 164
+    + ! : |               4 Security::CodeSigning::SecCode::autoLocateGuest(__CFDictionary const*, unsigned int)  (in Security) + 180
+    + ! : |                 4 Security::SecPointerBase::copy(Security::SecCFObject*)  (in Security) + 76
+    + ! : 6 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 688
+    + ! :   6 _dispatch_event_loop_merge  (in libdispatch.dylib) + 160
+    + ! :     6 _dispatch_lane_wakeup  (in libdispatch.dylib) + 0
+    + ! 29 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    + 15 start_wqthread  (in libsystem_pthread.dylib) + 0
+    243 Thread_9
+    + 205 start_wqthread  (in libsystem_pthread.dylib) + 8
+    + ! 154 _pthread_wqthread  (in libsystem_pthread.dylib) + 232
+    + ! : 154 _dispatch_worker_thread2  (in libdispatch.dylib) + 184
+    + ! :   152 _dispatch_root_queue_drain  (in libdispatch.dylib) + 708
+    + ! :   | 152 <deduplicated_symbol>  (in libdispatch.dylib) + 28
+    + ! :   |   152 _dispatch_client_callout  (in libdispatch.dylib) + 16
+    + ! :   |     152 _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+    + ! :   |       152 ???  (in launchservicesd)  load address
+    + ! :   |         98 ???  (in launchservicesd)  load address
+    + ! :   |         + 98 xpc_connection_send_message  (in libxpc.dylib) + 176
+    + ! :   |         +   98 _xpc_connection_enqueue  (in libxpc.dylib) + 204
+    + ! :   |         +     98 dispatch_mach_send_with_result  (in libdispatch.dylib) + 52
+    + ! :   |         +       98 _dispatch_mach_send_msg  (in libdispatch.dylib) + 312
+    + ! :   |         +         98 _dispatch_mach_msg_send  (in libdispatch.dylib) + 892
+    + ! :   |         +           98 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+    + ! :   |         54 ???  (in launchservicesd)  load address
+    + ! :   |           54 _dispatch_sync_f_slow  (in libdispatch.dylib) + 144
+    + ! :   |             54 __DISPATCH_WAIT_FOR_QUEUE__  (in libdispatch.dylib) + 432
+    + ! :   |               54 _dispatch_event_loop_wait_for_ownership  (in libdispatch.dylib) + 384
+    + ! :   |                 54 kevent_id  (in libsystem_kernel.dylib) + 8
+    + ! :   2 _dispatch_root_queue_drain  (in libdispatch.dylib) + 360
+    + ! :     2 _dispatch_queue_override_invoke  (in libdispatch.dylib) + 996
+    + ! :       2 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 196
+    + ! :         2 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 216
+    + ! :           2 __bsdthread_ctl  (in libsystem_kernel.dylib) + 8
+    + ! 42 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+    + ! 9 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+    + !   9 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+    + !     9 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+    + !       9 _dispatch_lane_invoke  (in libdispatch.dylib) + 392
+    + !         9 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    + !           9 _dispatch_mach_invoke  (in libdispatch.dylib) + 472
+    + !             9 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+    + !               5 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 652
+    + !               | 5 _dispatch_set_priority_and_voucher_slow  (in libdispatch.dylib) + 196
+    + !               |   5 _dispatch_set_priority_and_mach_voucher_slow  (in libdispatch.dylib) + 196
+    + !               |     5 _dispatch_event_loop_drain  (in libdispatch.dylib) + 368
+    + !               |       5 _dispatch_kq_drain  (in libdispatch.dylib) + 164
+    + !               |         5 kevent_id  (in libsystem_kernel.dylib) + 8
+    + !               4 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 500
+    + !                 4 dispatch_release  (in libdispatch.dylib) + 152
+    + !                   4 _dispatch_dispose  (in libdispatch.dylib) + 256
+    + !                     4 _xzm_free_pac  (in libsystem_malloc.dylib) + 332
+    + 38 start_wqthread  (in libsystem_pthread.dylib) + 0
+    225 Thread_10
+      202 start_wqthread  (in libsystem_pthread.dylib) + 8
+      ! 181 __workq_kernreturn  (in libsystem_kernel.dylib) + 8
+      ! 21 _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+      !   21 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+      !     21 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+      !       21 _dispatch_lane_invoke  (in libdispatch.dylib) + 392
+      !         21 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+      !           21 _dispatch_mach_invoke  (in libdispatch.dylib) + 472
+      !             21 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+      !               21 _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 480
+      !                 21 _dispatch_client_callout4  (in libdispatch.dylib) + 16
+      !                   21 _xpc_connection_mach_event  (in libxpc.dylib) + 1140
+      !                     21 _xpc_connection_call_event_handler  (in libxpc.dylib) + 112
+      !                       21 ???  (in launchservicesd)  load address
+      !                         21 _dispatch_sync_f_slow  (in libdispatch.dylib) + 172
+      !                           21 _dispatch_sync_invoke_and_complete_recurse  (in libdispatch.dylib) + 64
+      !                             21 _dispatch_client_callout  (in libdispatch.dylib) + 16
+      !                               21 ???  (in launchservicesd)  load address
+      !                                 21 ???  (in launchservicesd)  load address
+      !                                   21 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+      !                                     21 _xpc_dictionary_dispose  (in libxpc.dylib) + 48
+      !                                       21 _xpc_dictionary_node_free  (in libxpc.dylib) + 80
+      !                                         21 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+      !                                           21 _xpc_array_dispose  (in libxpc.dylib) + 44
+      !                                             21 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+      !                                               21 _xpc_dictionary_dispose  (in libxpc.dylib) + 48
+      !                                                 21 _xpc_dictionary_node_free  (in libxpc.dylib) + 80
+      !                                                   21 -[OS_xpc_object dealloc]  (in libxpc.dylib) + 276
+      !                                                     21 _objc_rootDealloc  (in libobjc.A.dylib) + 72
+      !                                                       21 objc_destructInstance_nonnull_realized(objc_object*)  (in libobjc.A.dylib) + 92
+      !                                                         21 _object_remove_associations  (in libobjc.A.dylib) + 136
+      !                                                           21 objc::DenseMapBase<objc::DenseMap<DisguisedPtr<objc_object>, objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>, objc::DenseMapValueInfo<objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>>, objc::DenseMapInfo<DisguisedPtr<objc_object>>, objc::detail::DenseMapPair<DisguisedPtr<objc_object>, objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>>>, DisguisedPtr<objc_object>, objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>, objc::DenseMapValueInfo<objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>>, objc::DenseMapInfo<DisguisedPtr<objc_object>>, objc::detail::DenseMapPair<DisguisedPtr<objc_object>, objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>>>::find(DisguisedPtr<objc_object> const&)  (in libobjc.A.dylib) + 28
+      !                                                             21 objc::DenseMapBase<objc::DenseMap<DisguisedPtr<objc_object>, objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>, objc::DenseMapValueInfo<objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>>, objc::DenseMapInfo<DisguisedPtr<objc_object>>, objc::detail::DenseMapPair<DisguisedPtr<objc_object>, objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>>>, DisguisedPtr<objc_object>, objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>, objc::DenseMapValueInfo<objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>>, objc::DenseMapInfo<DisguisedPtr<objc_object>>, objc::detail::DenseMapPair<DisguisedPtr<objc_object>, objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>>>::LookupBucketFor<DisguisedPtr<objc_object>>(DisguisedPtr<objc_object> const&, objc::detail::DenseMapPair<DisguisedPtr<objc_object>, objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>> const*&) const  (in libobjc.A.dylib) + 196
+      23 start_wqthread  (in libsystem_pthread.dylib) + 0
+
+Total number in stack (recursive counted multiple, when >=5):
+        55       _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 152
+        33       _dispatch_client_callout  (in libdispatch.dylib) + 16
+        22       _xpc_dictionary_serialize  (in libxpc.dylib) + 152
+        20       -[OS_xpc_object dealloc]  (in libxpc.dylib) + 248
+        20       _dispatch_lane_serial_drain  (in libdispatch.dylib) + 332
+        19       _xpc_is_cyclic_helper  (in libxpc.dylib) + 96
+        18       _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 316
+        16       mach_msg2_trap  (in libsystem_kernel.dylib) + 0
+        15       _platform_strlen  (in libsystem_platform.dylib) + 0
+        15       _xpc_collection_apply_f  (in libxpc.dylib) + 268
+        15       xpc_dictionary_apply  (in libxpc.dylib) + 132
+        14       __workq_kernreturn  (in libsystem_kernel.dylib) + 0
+        14       _xpc_dictionary_apply_f_apply  (in libxpc.dylib) + 48
+        14       _xpc_serializer_apply  (in libxpc.dylib) + 300
+        14       kevent_id  (in libsystem_kernel.dylib) + 0
+        13       _xpc_dictionary_apply_apply  (in libxpc.dylib) + 60
+        13       _xpc_dictionary_dispose  (in libxpc.dylib) + 48
+        12       _dispatch_call_block_and_release  (in libdispatch.dylib) + 32
+        12       _dispatch_lane_barrier_sync_invoke_and_complete  (in libdispatch.dylib) + 56
+        11       _dispatch_client_callout4  (in libdispatch.dylib) + 16
+        11       _dispatch_mach_invoke  (in libdispatch.dylib) + 472
+        11       _xpc_connection_call_event_handler  (in libxpc.dylib) + 112
+        11       _xpc_dictionary_node_free  (in libxpc.dylib) + 80
+        11       object_getClass  (in libobjc.A.dylib) + 0
+        10       _dispatch_mach_msg_invoke  (in libdispatch.dylib) + 480
+        9       _dispatch_lane_invoke  (in libdispatch.dylib) + 392
+        9       _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 284
+        9       _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 720
+        9       _pthread_wqthread  (in libsystem_pthread.dylib) + 292
+        9       mach_msg  (in libsystem_kernel.dylib) + 24
+        9       mach_msg_overwrite  (in libsystem_kernel.dylib) + 480
+        9       start_wqthread  (in libsystem_pthread.dylib) + 8
+        9       xpc_array_apply  (in libxpc.dylib) + 100
+        8       _xpc_array_serialize  (in libxpc.dylib) + 404
+        8       _xpc_connection_enqueue  (in libxpc.dylib) + 204
+        8       _xpc_connection_mach_event  (in libxpc.dylib) + 1140
+        8       _xpc_connection_pack_message  (in libxpc.dylib) + 128
+        8       dispatch_mach_send_with_result_and_wait_for_reply  (in libdispatch.dylib) + 60
+        8       xpc_connection_send_message_with_reply_sync  (in libxpc.dylib) + 328
+        7       ???  (in launchservicesd)  load address
+        7       ???  (in launchservicesd)  load address
+        7       __DISPATCH_WAIT_FOR_QUEUE__  (in libdispatch.dylib) + 432
+        7       _dispatch_event_loop_wait_for_ownership  (in libdispatch.dylib) + 384
+        7       _dispatch_mach_msg_send  (in libdispatch.dylib) + 892
+        7       _dispatch_mach_send_and_wait_for_reply  (in libdispatch.dylib) + 548
+        7       _dispatch_sync_f_slow  (in libdispatch.dylib) + 144
+        7       _xpc_collection_apply_f  (in libxpc.dylib) + 168
+        7       _xpc_dictionary_apply_node_f  (in libxpc.dylib) + 0
+        7       _xzm_xzone_madvise_freelist_chunk  (in libsystem_malloc.dylib) + 92
+        7       dispatch_mach_send_with_result  (in libdispatch.dylib) + 52
+        7       madvise  (in libsystem_kernel.dylib) + 0
+        7       start_wqthread  (in libsystem_pthread.dylib) + 0
+        6       ???  (in launchservicesd)  load address
+        6       ???  (in launchservicesd)  load address
+        6       _dispatch_mach_send_drain  (in libdispatch.dylib) + 288
+        6       _dispatch_mach_send_msg  (in libdispatch.dylib) + 392
+        6       _dispatch_sync_f_slow  (in libdispatch.dylib) + 172
+        6       _platform_memmove  (in libsystem_platform.dylib) + 0
+        6       _xpc_dictionary_copy  (in libxpc.dylib) + 88
+        6       _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 0
+        6       xpc_array_apply_f  (in libxpc.dylib) + 72
+        5       ???  (in launchservicesd)  load address
+        5       _dispatch_sync_invoke_and_complete_recurse  (in libdispatch.dylib) + 64
+        5       _dispatch_worker_thread2  (in libdispatch.dylib) + 184
+        5       _os_object_alloc_realized  (in libdispatch.dylib) + 32
+        5       _pthread_wqthread  (in libsystem_pthread.dylib) + 232
+        5       _xpc_dictionary_serialize_apply  (in libxpc.dylib) + 0
+        5       xpc_connection_send_notification  (in libxpc.dylib) + 64
+
+Sort by top of stack, same collapsed (when >= 5):
+        __workq_kernreturn  (in libsystem_kernel.dylib)        11226
+        __sigsuspend_nocancel  (in libsystem_kernel.dylib)        2120
+        _platform_strlen  (in libsystem_platform.dylib)        368
+        kevent_id  (in libsystem_kernel.dylib)        305
+        _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib)        215
+        _xpc_collection_apply_f  (in libxpc.dylib)        178
+        mach_msg2_trap  (in libsystem_kernel.dylib)        154
+        start_wqthread  (in libsystem_pthread.dylib)        85
+        _xzm_free_pac  (in libsystem_malloc.dylib)        80
+        _xpc_serializer_apply  (in libxpc.dylib)        70
+        _platform_memmove  (in libsystem_platform.dylib)        62
+        object_getClass  (in libobjc.A.dylib)        60
+        _xpc_dictionary_serialize_apply  (in libxpc.dylib)        41
+        madvise  (in libsystem_kernel.dylib)        28
+        _xpc_dictionary_node_get_key  (in libxpc.dylib)        27
+        _xpc_dictionary_serialize  (in libxpc.dylib)        24
+        _xpc_is_cyclic_helper  (in libxpc.dylib)        23
+        Security::CodeSigning::EmbeddedSignatureBlob::component(unsigned int) const  (in Security)        21
+        objc::DenseMapBase<objc::DenseMap<DisguisedPtr<objc_object>, objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>, objc::DenseMapValueInfo<objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>>, objc::DenseMapInfo<DisguisedPtr<objc_object>>, objc::detail::DenseMapPair<DisguisedPtr<objc_object>, objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>>>, DisguisedPtr<objc_object>, objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>, objc::DenseMapValueInfo<objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>>, objc::DenseMapInfo<DisguisedPtr<objc_object>>, objc::detail::DenseMapPair<DisguisedPtr<objc_object>, objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>>>::LookupBucketFor<DisguisedPtr<objc_object>>(DisguisedPtr<objc_object> const&, objc::detail::DenseMapPair<DisguisedPtr<objc_object>, objc::SmallDenseMap<void const*, objc::ObjcAssociation, 1u, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>> const*&) const  (in libobjc.A.dylib)        21
+        objc_msgSendSuper2  (in libobjcMsgSend.dylib)        21
+        CFEqual  (in CoreFoundation)        18
+        _xpc_string_serialize  (in libxpc.dylib)        13
+        _xpc_dictionary_apply_node_f  (in libxpc.dylib)        12
+        malloc_type_zone_realloc  (in libsystem_malloc.dylib)        12
+        _platform_memset  (in libsystem_platform.dylib)        11
+        __CFStringHash  (in CoreFoundation)        7
+        CFRelease  (in CoreFoundation)        6
+        _dispatch_lane_wakeup  (in libdispatch.dylib)        6
+        mach_msg2_internal  (in libsystem_kernel.dylib)        6
+        -[__NSDictionaryM objectForKey:]  (in CoreFoundation)        5
+        __CF_IS_OBJC  (in CoreFoundation)        5
+        _xpc_serializer_append  (in libxpc.dylib)        5
+        ccn_addmul1_asm  (in libcorecrypto.dylib)        5
+
+Binary Images:
+       launchservicesd (1517.1.12) /System/Library/CoreServices/launchservicesd
+       com.apple.security.csparser (3.0 - 62460.40.78) /System/Library/Frameworks/Security.framework/Versions/A/PlugIns/csparser.bundle/Contents/MacOS/csparser
+       libobjc.A.dylib (973.1) /usr/lib/libobjc.A.dylib
+       libsharedcache.dylib (0) /usr/lib/libsharedcache.dylib
+       libdyld.dylib (27104) /usr/lib/system/libdyld.dylib
+       dyld (1.0.0 - 27104) /usr/lib/dyld
+       libsystem_kernel.dylib (13432.41.4) /usr/lib/system/libsystem_kernel.dylib
+       libsystem_pthread.dylib (553.40.2) /usr/lib/system/libsystem_pthread.dylib
+       libsystem_notify.dylib (368.40.2) /usr/lib/system/libsystem_notify.dylib
+       libsystem_c.dylib (1786.40.6) /usr/lib/system/libsystem_c.dylib
+       libswiftCore.dylib (6.4.2 - 6.4.2.1.9) /usr/lib/swift/libswiftCore.dylib
+       com.apple.Foundation (6.9 - 5027.1.8) /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+       libsystem_malloc.dylib (886.41.1) /usr/lib/system/libsystem_malloc.dylib
+       libsystem_darwin.dylib (1786.40.6) /usr/lib/system/libsystem_darwin.dylib
+       com.apple.CoreGraphics (2.0 - 2050.1.6) /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics
+       com.apple.SkyLight (1.600.0 - 957.8.8) /System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight
+       com.apple.Network (1.0 - 6681.41.1) /System/Library/Frameworks/Network.framework/Versions/A/Network
+       com.apple.CoreDisplay (291.4 - 291.4) /System/Library/Frameworks/CoreDisplay.framework/Versions/A/CoreDisplay
+       com.apple.DebugSymbols (219 - 219) /System/Library/PrivateFrameworks/DebugSymbols.framework/Versions/A/DebugSymbols
+       com.apple.UniformTypeIdentifiers (709 - 709) /System/Library/Frameworks/UniformTypeIdentifiers.framework/Versions/A/UniformTypeIdentifiers
+       libswift_Concurrency.dylib (6.4.2 - 6.4.2.1.9) /usr/lib/swift/libswift_Concurrency.dylib
+       com.apple.CoreFoundation (6.9 - 5027.1.8) /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+       libxpc.dylib (3298.40.28) /usr/lib/system/libxpc.dylib
+       libcorecrypto.dylib (2109.40.22) /usr/lib/system/libcorecrypto.dylib
+       libsystem_info.dylib (603.40.2) /usr/lib/system/libsystem_info.dylib
+       libc++abi.dylib (2200.32) /usr/lib/libc++abi.dylib
+       com.apple.ColorSync (4.13.0 - 3929.1.5) /System/Library/Frameworks/ColorSync.framework/Versions/A/ColorSync
+       com.apple.framework.IOKit (2.0.2 - 100288.40.8.0.1) /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
+       com.apple.security (7.0 - 62460.40.78) /System/Library/Frameworks/Security.framework/Versions/A/Security
+       libsystem_coreservices.dylib (203.1.1) /usr/lib/system/libsystem_coreservices.dylib
+       libsystem_trace.dylib (1966.40.15.0.2) /usr/lib/system/libsystem_trace.dylib
+       libsystem_blocks.dylib (98.1) /usr/lib/system/libsystem_blocks.dylib
+       libdispatch.dylib (1605.40.4) /usr/lib/system/libdispatch.dylib
+       libsystem_platform.dylib (402.40.3) /usr/lib/system/libsystem_platform.dylib
+       libsystem_featureflags.dylib (111) /usr/lib/system/libsystem_featureflags.dylib
+       libc++.1.dylib (2200.32) /usr/lib/libc++.1.dylib
+       libicucore.A.dylib (78138) /usr/lib/libicucore.A.dylib
+       com.apple.CoreServices.CarbonCore (1333 - 1333) /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/CarbonCore
+       com.apple.CoreServicesInternal (505 - 505) /System/Library/PrivateFrameworks/CoreServicesInternal.framework/Versions/A/CoreServicesInternal
+       com.apple.LaunchServices (1141.1 - 1141.1) /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/LaunchServices
+       libswiftDispatch.dylib (1605.40.4) /usr/lib/swift/libswiftDispatch.dylib
+       com.apple.RunningBoardServices (1.0 - 1084.40.7) /System/Library/PrivateFrameworks/RunningBoardServices.framework/Versions/A/RunningBoardServices
+       com.apple.BaseBoard (827.2.3 - 827.2.3) /System/Library/PrivateFrameworks/BaseBoard.framework/Versions/A/BaseBoard
+       libMobileGestalt.dylib (1622.40.11) /usr/lib/libMobileGestalt.dylib
+       com.apple.analyticsd (1.0 - 1) /System/Library/PrivateFrameworks/CoreAnalytics.framework/Versions/A/CoreAnalytics
+       libsqlite3.dylib (408) /usr/lib/libsqlite3.dylib
+       libsystem_containermanager.dylib (833.40.18.0.1) /usr/lib/system/libsystem_containermanager.dylib
+       libCheckFix.dylib (33) /usr/lib/libCheckFix.dylib
+       com.apple.CSStore (1141.1 - 1141.1) /System/Library/PrivateFrameworks/CoreServicesStore.framework/Versions/A/CoreServicesStore
+       com.apple.IOSurface (403.1 - 403.1) /System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface
+       libswiftos.dylib (1090.40.3) /usr/lib/swift/libswiftos.dylib
+       libswiftObjectiveC.dylib (973.1) /usr/lib/swift/libswiftObjectiveC.dylib
+       com.apple.TCC (1.0 - 1) /System/Library/PrivateFrameworks/TCC.framework/Versions/A/TCC
+       libsystem_asl.dylib (409.40.3) /usr/lib/system/libsystem_asl.dylib
+       com.apple.CoreData (120 - 1634) /System/Library/Frameworks/CoreData.framework/Versions/A/CoreData
+       com.apple.SystemConfiguration (1.21 - 1.21) /System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration
+       com.apple.CollectionsInternal (1.2.0 - 5027.1.6) /System/Library/PrivateFrameworks/CollectionsInternal.framework/Versions/A/CollectionsInternal
+       com.apple.AtomicsInternal (1.1.0 - 5027.1.6) /System/Library/PrivateFrameworks/AtomicsInternal.framework/Versions/A/AtomicsInternal
+       com.apple.AppleKeyStore (1.0 - 1.0) /System/Library/PrivateFrameworks/AppleKeyStore.framework/Versions/A/AppleKeyStore
+       com.apple.biome.BiomeFoundation (1.0 - 259) /System/Library/PrivateFrameworks/BiomeFoundation.framework/Versions/A/BiomeFoundation
+       com.apple.proactive.support.ProactiveSupport (1.0 - 425) /System/Library/PrivateFrameworks/ProactiveSupport.framework/Versions/A/ProactiveSupport
+       com.apple.ProtocolBuffer (1 - 326.21.9.18.1) /System/Library/PrivateFrameworks/ProtocolBuffer.framework/Versions/A/ProtocolBuffer
+       com.apple.UserManagement (1.0 - 1) /System/Library/PrivateFrameworks/UserManagement.framework/Versions/A/UserManagement
+       com.apple.OpenDirectory (27.2 - 737.40.2) /System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory
+       com.apple.CFOpenDirectory (27.2 - 737.40.2) /System/Library/Frameworks/OpenDirectory.framework/Versions/A/Frameworks/CFOpenDirectory.framework/Versions/A/CFOpenDirectory
+       libobjcMsgSend.dylib (973.1) /usr/lib/objc/libobjcMsgSend.dylib
+       com.apple.CFNetwork (1.0 - 3896.200.61) /System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork
+       com.apple.IntelligencePlatformLibrary (441.26.3) /System/Library/PrivateFrameworks/IntelligencePlatformLibrary.framework/Versions/A/IntelligencePlatformLibrary
+       com.apple.ExtensionFoundation (97 - 97) /System/Library/Frameworks/ExtensionFoundation.framework/Versions/A/ExtensionFoundation
+       com.apple.BoardServices (1.0 - 827.2.3) /System/Library/PrivateFrameworks/BoardServices.framework/Versions/A/BoardServices
+       libswiftXPC.dylib (167.0.2) /usr/lib/swift/libswiftXPC.dylib
+       libswift_StringProcessing.dylib (6.4.2 - 6.4.2.1.9) /usr/lib/swift/libswift_StringProcessing.dylib
+       com.apple.combine (1.0 - 3023) /System/Library/Frameworks/Combine.framework/Versions/A/Combine
+       com.apple.ImageIO (3.3.0 - 2851.1.8) /System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO
+       com.apple.QuartzCore (1223.10.17.2 - 1223.10.17.2) /System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore
+       libFontRegistry.dylib (425) /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/Resources/libFontRegistry.dylib
+       com.apple.CoreText (910 - 910) /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText
+       com.apple.AE (944 - 944) /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/AE.framework/Versions/A/AE
+       com.apple.spotlight.metadata.utilities (1.0 - 2465.1.9.400) /System/Library/PrivateFrameworks/MetadataUtilities.framework/Versions/A/MetadataUtilities
+       libenergytrace.dylib (23) /usr/lib/libenergytrace.dylib
+       com.apple.PowerLog (1.0 - 1) /System/Library/PrivateFrameworks/PowerLog.framework/Versions/A/PowerLog
+       com.apple.biome.BiomeStorage (1.0 - 259) /System/Library/PrivateFrameworks/BiomeStorage.framework/Versions/A/BiomeStorage
+       com.apple.biome.BiomeStreams (1.0 - 259) /System/Library/PrivateFrameworks/BiomeStreams.framework/Versions/A/BiomeStreams
+       libusrtcp.dylib (6681.41.1) /usr/lib/libusrtcp.dylib
+       libboringssl.dylib (583.40.6) /usr/lib/libboringssl.dylib
+       libsystem_networkextension.dylib (2365.40.3.0.2) /usr/lib/system/libsystem_networkextension.dylib
+       libdns_services.dylib (3111.40.45) /usr/lib/libdns_services.dylib
+       com.apple.security.CryptoKit (1.0 - 1) /System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit
+       com.apple.MobileAssets (1.0 - 2215.41.3) /System/Library/PrivateFrameworks/MobileAsset.framework/Versions/A/MobileAsset
+       com.apple.SoftwareUpdateCoreSupport (1.0 - 1) /System/Library/PrivateFrameworks/SoftwareUpdateCoreSupport.framework/Versions/A/SoftwareUpdateCoreSupport
+       libsystem_sandbox.dylib (3051.41.1) /usr/lib/system/libsystem_sandbox.dylib
+       libobjcMsgSend1.dylib (973.1) /usr/lib/objc/libobjcMsgSend1.dylib
+       com.apple.BiomeLibrary (441.26.3) /System/Library/PrivateFrameworks/BiomeLibrary.framework/Versions/A/BiomeLibrary
+       libswiftObservation.dylib (6.4.2 - 6.4.2.1.9) /usr/lib/swift/libswiftObservation.dylib
+       libswiftSynchronization.dylib (6.4.2 - 6.4.2.1.9) /usr/lib/swift/libswiftSynchronization.dylib
+       com.apple.biome.CascadeSets (1.0 - 259) /System/Library/PrivateFrameworks/CascadeSets.framework/Versions/A/CascadeSets
+       libswiftCoreFoundation.dylib (2412) /usr/lib/swift/libswiftCoreFoundation.dylib
+       com.apple.vImage (8.1 - 650.40.4) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vImage.framework/Versions/A/vImage
+       libsystem_symptoms.dylib (2394.40.17) /usr/lib/system/libsystem_symptoms.dylib
+       libxml2.2.dylib (40.1) /usr/lib/libxml2.2.dylib
+       libFontParser.dylib (463.1.0.1) /System/Library/PrivateFrameworks/FontServices.framework/libFontParser.dylib
+       com.apple.IOGPU (162.16.1 - 162.16.1) /System/Library/PrivateFrameworks/IOGPU.framework/Versions/A/IOGPU
+       com.apple.Metal (383.1 - 383.1) /System/Library/Frameworks/Metal.framework/Versions/A/Metal
+       com.apple.IOAccelerator (491 - 491) /System/Library/PrivateFrameworks/IOAccelerator.framework/Versions/A/IOAccelerator
+       com.apple.CoreVideo (1.8 - 776.2) /System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo
+       com.apple.CoreMedia (1.0 - 3385.14.5.2) /System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia
+       com.apple.pluginkit.framework (1.0 - 1) /System/Library/PrivateFrameworks/PlugInKit.framework/Versions/A/PlugInKit
+       com.apple.DiskArbitration (2.7 - 2.7) /System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration
+       com.apple.Metadata (27.2 - 2465.1.9.400) /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Metadata
+       com.apple.loginsupport (3.0 - 273.2.1) /System/Library/PrivateFrameworks/login.framework/Versions/A/Frameworks/loginsupport.framework/Versions/A/loginsupport
+       com.apple.AppSupport (1.0.0 - 29) /System/Library/PrivateFrameworks/AppSupport.framework/Versions/A/AppSupport
+       com.apple.TrialProto (1.0 - 511.1.2) /System/Library/PrivateFrameworks/TrialProto.framework/Versions/A/TrialProto
+       com.apple.trial (1.0 - 511.1.2) /System/Library/PrivateFrameworks/Trial.framework/Versions/A/Trial
+       com.apple.CoreNLP (1.0 - 313) /System/Library/PrivateFrameworks/CoreNLP.framework/Versions/A/CoreNLP
+       liblangid.dylib (140) /usr/lib/liblangid.dylib
+       com.apple.ReflectionInternal (1.0.0 - 5027.1.6) /System/Library/PrivateFrameworks/ReflectionInternal.framework/Versions/A/ReflectionInternal
+       com.apple.RuntimeInternal (1.0.0 - 5027.1.6) /System/Library/PrivateFrameworks/RuntimeInternal.framework/Versions/A/RuntimeInternal
+       libswift_RegexParser.dylib (6.4.2 - 6.4.2.1.9) /usr/lib/swift/libswift_RegexParser.dylib
+       com.apple.CrashReporterSupport (10.13 - 15146) /System/Library/PrivateFrameworks/CrashReporterSupport.framework/Versions/A/CrashReporterSupport
+       com.apple.CoreServices.OSServices (1141.1 - 1141.1) /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/OSServices.framework/Versions/A/OSServices
+       com.apple.biome.BiomePubSub (1.0 - 259) /System/Library/PrivateFrameworks/BiomePubSub.framework/Versions/A/BiomePubSub
+       com.apple.BackBoardServices (1.0 - 1.0) /System/Library/PrivateFrameworks/BackBoardServices.framework/Versions/A/BackBoardServices
+       com.apple.CoreAutoLayout (1.0 - 35) /System/Library/PrivateFrameworks/CoreAutoLayout.framework/Versions/A/CoreAutoLayout
+       libapp_launch_measurement.dylib (17) /usr/lib/libapp_launch_measurement.dylib
+       com.apple.Gestures (9127.1.13.1.411 - 9127.1.13.1.411) /System/Library/PrivateFrameworks/Gestures.framework/Versions/A/Gestures
+       com.apple.coreservices.SharedFileList (225 - 225) /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SharedFileList.framework/Versions/A/SharedFileList
+       com.apple.VideoToolbox (1.0 - 3385.14.5.2) /System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox
+       com.apple.SwiftData (1.0 - 187) /System/Library/Frameworks/SwiftData.framework/Versions/A/SwiftData
+       libPng.dylib (2851.1.8) /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libPng.dylib
+       com.apple.FramePacing (1.0 - 1) /System/Library/PrivateFrameworks/FramePacing.framework/Versions/A/FramePacing
+       com.apple.CoreImage (27.0.0 - 1667.40.6) /System/Library/Frameworks/CoreImage.framework/Versions/A/CoreImage
+       com.apple.CoreServices.FSEvents (1433 - 1433) /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/FSEvents
+       libswiftUniformTypeIdentifiers.dylib (917.1.12.406) /usr/lib/swift/libswiftUniformTypeIdentifiers.dylib
+       com.apple.MobileKeyBag (2.0 - 1.0) /System/Library/PrivateFrameworks/MobileKeyBag.framework/Versions/A/MobileKeyBag
+       libsystem_configuration.dylib (1453.40.1) /usr/lib/system/libsystem_configuration.dylib
+       libobjcMsgSend2.dylib (973.1) /usr/lib/objc/libobjcMsgSend2.dylib
+       libBNNS.dylib (2212.41.1) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBNNS.dylib
+       libquic.dylib (6681.41.1) /usr/lib/libquic.dylib
+       com.apple.biome.BiomeDSL (1.0 - 259) /System/Library/PrivateFrameworks/BiomeDSL.framework/Versions/A/BiomeDSL
+       libDiagnosticMessagesClient.dylib (113) /usr/lib/libDiagnosticMessagesClient.dylib
+       com.apple.audio.AudioToolboxCore (1.0 - 1638.213) /System/Library/PrivateFrameworks/AudioToolboxCore.framework/Versions/A/AudioToolboxCore
+       com.apple.MallocStackLogging (1.0 - 65000) /System/Library/PrivateFrameworks/MallocStackLogging.framework/Versions/A/MallocStackLogging
+       libswiftSystem.dylib (5027.0.67) /usr/lib/swift/libswiftSystem.dylib
+       libswiftRegexBuilder.dylib (6.4.2 - 6.4.2.1.9) /usr/lib/swift/libswiftRegexBuilder.dylib
+       com.apple.siri.flatbuffer.AppleFlatBuffers (1) /System/Library/PrivateFrameworks/AppleFlatBuffers.framework/Versions/A/AppleFlatBuffers
+       com.apple.InternalSwiftProtobuf (1.0 - 1.26.0) /System/Library/PrivateFrameworks/InternalSwiftProtobuf.framework/Versions/A/InternalSwiftProtobuf
+       com.apple.audio.caulk (1.0 - 247) /System/Library/PrivateFrameworks/caulk.framework/Versions/A/caulk
+       com.apple.CryptoTokenKit (1.0 - 1) /System/Library/Frameworks/CryptoTokenKit.framework/Versions/A/CryptoTokenKit
+       com.apple.CoreTime (340.0.14 - 340.0.14) /System/Library/PrivateFrameworks/CoreTime.framework/Versions/A/CoreTime
+       libspindump.dylib (453.1) /usr/lib/libspindump.dylib
+       libobjcMsgSend3.dylib (973.1) /usr/lib/objc/libobjcMsgSend3.dylib
+       libBLAS.dylib (1617.40.9) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib
+       com.apple.audio.CoreAudio (5.0 - 5.0) /System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio
+       com.apple.RemoteServiceDiscovery (1.0 - 245.40.9) /System/Library/PrivateFrameworks/RemoteServiceDiscovery.framework/Versions/A/RemoteServiceDiscovery
+       com.apple.SymptomDiagnosticReporter (1.0 - 469.40.3) /System/Library/PrivateFrameworks/SymptomDiagnosticReporter.framework/Versions/A/SymptomDiagnosticReporter
+       com.apple.MultitouchSupport.framework (10410.4 - 10410.4) /System/Library/PrivateFrameworks/MultitouchSupport.framework/Versions/A/MultitouchSupport
+       com.apple.osanalytics.OSAnalytics (1.0 - 1) /System/Library/PrivateFrameworks/OSAnalytics.framework/Versions/A/OSAnalytics
+       com.apple.IOSurfaceAccelerator (1.0.0 - 1.0.0) /System/Library/PrivateFrameworks/IOSurfaceAccelerator.framework/Versions/A/IOSurfaceAccelerator
+       com.apple.VideoToolboxParavirtualizationSupport (71.0.14 - 71.0.14) /System/Library/PrivateFrameworks/VideoToolboxParavirtualizationSupport.framework/Versions/A/VideoToolboxParavirtualizationSupport
+       com.apple.LinguisticData (1.0 - 483.10) /System/Library/PrivateFrameworks/LinguisticData.framework/Versions/A/LinguisticData
+       libobjcMsgSend4.dylib (973.1) /usr/lib/objc/libobjcMsgSend4.dylib
+       com.apple.audio.toolbox.AudioToolbox (1.14 - 1.14) /System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox
+       com.apple.MediaExperience (1.0 - 1) /System/Library/PrivateFrameworks/MediaExperience.framework/Versions/A/MediaExperience
+       com.apple.CorePhoneNumbers (1.0 - 1) /System/Library/PrivateFrameworks/CorePhoneNumbers.framework/Versions/A/CorePhoneNumbers
+       libobjcMsgSend5.dylib (973.1) /usr/lib/objc/libobjcMsgSend5.dylib
+       com.apple.MSUDataAccessor (1.0 - 1) /System/Library/PrivateFrameworks/MSUDataAccessor.framework/Versions/A/MSUDataAccessor
+       com.apple.SoftwareUpdateCoreConnect (1.0 - 1) /System/Library/PrivateFrameworks/SoftwareUpdateCoreConnect.framework/Versions/A/SoftwareUpdateCoreConnect
+       com.apple.Lexicon-framework (1.0 - 219) /System/Library/PrivateFrameworks/Lexicon.framework/Versions/A/Lexicon
+       com.apple.AssertionServices (1.0 - 1084.40.7) /System/Library/PrivateFrameworks/AssertionServices.framework/Versions/A/AssertionServices
+       com.apple.AppleJPEG (1.0 - 1) /System/Library/PrivateFrameworks/AppleJPEG.framework/Versions/A/AppleJPEG
+       com.apple.GraphicsServices (1.0 - 1.0) /System/Library/PrivateFrameworks/GraphicsServices.framework/Versions/A/GraphicsServices
+       com.apple.StreamingZip (1.0 - 1) /System/Library/PrivateFrameworks/StreamingZip.framework/Versions/A/StreamingZip
+       com.apple.AppleSystemInfo (3.1.5 - 3.1.5) /System/Library/PrivateFrameworks/AppleSystemInfo.framework/Versions/A/AppleSystemInfo
+       com.apple.security.CryptoKit-C-Bridging (1.0 - 1) /System/Library/PrivateFrameworks/CryptoKitCBridging.framework/Versions/A/CryptoKitCBridging
+       com.apple.IOMobileFramebuffer (343.0.0 - 343.0.0) /System/Library/PrivateFrameworks/IOMobileFramebuffer.framework/Versions/A/IOMobileFramebuffer
+       com.apple.LoggingSupport (1.0 - 1966.40.15.0.2) /System/Library/PrivateFrameworks/LoggingSupport.framework/Versions/A/LoggingSupport
+       liboah.dylib (385) /usr/lib/liboah.dylib
+       com.apple.DeviceRecovery (1.0 - 1) /System/Library/PrivateFrameworks/DeviceRecovery.framework/Versions/A/DeviceRecovery
+       com.apple.Heimdal (4.0 - 2.0) /System/Library/PrivateFrameworks/Heimdal.framework/Versions/A/Heimdal
+       com.apple.MetalPerformanceShaders.MPSCore (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSCore.framework/Versions/A/MPSCore
+       libvDSP.dylib (1155) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvDSP.dylib
+       libSessionUtility.dylib (449.205) /System/Library/PrivateFrameworks/AudioSession.framework/libSessionUtility.dylib
+       com.apple.imgaudio.AudioAnalytics (1.0 - 1) /System/Library/PrivateFrameworks/AudioAnalytics.framework/Versions/A/AudioAnalytics
+       libTIFF.dylib (2851.1.8) /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libTIFF.dylib
+       libsystem_dnssd.dylib (3111.40.45) /usr/lib/system/libsystem_dnssd.dylib
+       libbootpolicy.dylib (304.40.3) /usr/lib/libbootpolicy.dylib
+       libIOReport.dylib (116) /usr/lib/libIOReport.dylib
+       libobjcMsgSend6.dylib (973.1) /usr/lib/objc/libobjcMsgSend6.dylib
+       com.apple.CoreSymbolication (64578.104.1) /System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/A/CoreSymbolication
+       com.apple.securityfoundation (6.0 - 55294.0.2) /System/Library/Frameworks/SecurityFoundation.framework/Versions/A/SecurityFoundation
+       libarchive.2.dylib (182.40.6) /usr/lib/libarchive.2.dylib
+       libquarantine.dylib (217.40.5) /usr/lib/system/libquarantine.dylib
+       com.apple.AggregateDictionary (1.0 - 1) /System/Library/PrivateFrameworks/AggregateDictionary.framework/Versions/A/AggregateDictionary
+       com.apple.coreservices.BackgroundTaskManagement (1.0 - 104) /System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/BackgroundTaskManagement
+       com.apple.xpc.AppServerSupport (1.0 - 3298.40.28) /System/Library/PrivateFrameworks/AppServerSupport.framework/Versions/A/AppServerSupport
+       com.apple.audio.AudioSession (1.0 - 449.205) /System/Library/PrivateFrameworks/AudioSession.framework/Versions/A/AudioSession
+       com.apple.MetalPerformanceShaders.MPSNeuralNetwork (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNeuralNetwork.framework/Versions/A/MPSNeuralNetwork
+       com.apple.InternationalTextSearch (1.0 - 1) /System/Library/PrivateFrameworks/InternationalTextSearch.framework/Versions/A/InternationalTextSearch
+       libcopyfile.dylib (260.40.4) /usr/lib/system/libcopyfile.dylib
+       libobjcMsgSend7.dylib (973.1) /usr/lib/objc/libobjcMsgSend7.dylib
+       libperfcheck.dylib (46.40.2) /usr/lib/libperfcheck.dylib
+       libswiftDistributed.dylib (6.4.2 - 6.4.2.1.9) /usr/lib/swift/libswiftDistributed.dylib
+       libAudioStatistics.dylib (300.205) /usr/lib/libAudioStatistics.dylib
+       com.apple.MetalPerformanceShaders.MPSImage (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSImage.framework/Versions/A/MPSImage
+       com.apple.MessageSecurity (1.0 - 341.40.12) /System/Library/PrivateFrameworks/MessageSecurity.framework/Versions/A/MessageSecurity
+       com.apple.xpc.RemoteXPC (1.0 - 3298.40.28) /System/Library/PrivateFrameworks/RemoteXPC.framework/Versions/A/RemoteXPC
+       libRosetta.dylib (385) /usr/lib/libRosetta.dylib
+       com.apple.NetFS (6.0 - 4.0) /System/Library/Frameworks/NetFS.framework/Versions/A/NetFS
+       com.apple.HID (1.0 - 1) /System/Library/PrivateFrameworks/HID.framework/Versions/A/HID
+       com.apple.biome.BiomeSync (1.0 - 259) /System/Library/PrivateFrameworks/BiomeSync.framework/Versions/A/BiomeSync
+       com.apple.private.SystemPolicy (1.0 - 1) /System/Library/PrivateFrameworks/SystemPolicy.framework/Versions/A/SystemPolicy
+       com.apple.PoirotUDFs (1.0 - 1) /System/Library/PrivateFrameworks/PoirotUDFs.framework/Versions/A/PoirotUDFs
+       libobjcMsgSend8.dylib (973.1) /usr/lib/objc/libobjcMsgSend8.dylib
+       libFDR.dylib (1636.40.11) /usr/lib/libFDR.dylib
+       com.apple.InstalledContentLibrary (1.0 - 1.0) /System/Library/PrivateFrameworks/InstalledContentLibrary.framework/Versions/A/InstalledContentLibrary
+       com.apple.WatchdogClient.framework (1.0 - 334.40.4) /System/Library/PrivateFrameworks/WatchdogClient.framework/Versions/A/WatchdogClient
+       com.apple.PoirotSchematizer (1.0 - 1) /System/Library/PrivateFrameworks/PoirotSchematizer.framework/Versions/A/PoirotSchematizer
+       com.apple.accessibility.PhotosensitivityProcessing (1.0 - 1) /System/Library/PrivateFrameworks/PhotosensitivityProcessing.framework/Versions/A/PhotosensitivityProcessing
+       libGFXShared.dylib (24.0.2) /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGFXShared.dylib
+       com.apple.opengl (24.0.2 - 24.0.2) /System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL
+       libGL.dylib (24.0.2) /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+       libCoreVMClient.dylib (405) /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCoreVMClient.dylib
+       libCVMSPluginSupport.dylib (24.0.2) /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCVMSPluginSupport.dylib
+       com.apple.IOAccelMemoryInfo (1.0 - 1) /System/Library/PrivateFrameworks/IOAccelMemoryInfo.framework/Versions/A/IOAccelMemoryInfo
+       com.apple.audio.midi.CoreMIDI (2.0 - 88) /System/Library/Frameworks/CoreMIDI.framework/Versions/A/CoreMIDI
+       com.apple.MetalPerformanceShaders.MetalPerformanceShaders (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/MetalPerformanceShaders
+       libgermantok.dylib (31) /usr/lib/libgermantok.dylib
+       libtailspin.dylib (268) /usr/lib/libtailspin.dylib
+       com.apple.Symbolication (64578.132.1) /System/Library/PrivateFrameworks/Symbolication.framework/Versions/A/Symbolication
+       libswiftAccelerate.dylib (82) /usr/lib/swift/libswiftAccelerate.dylib
+       libpam.2.dylib (35) /usr/lib/libpam.2.dylib
+       com.apple.security.SwiftASN1Internal (1.0 - 1) /System/Library/PrivateFrameworks/SwiftASN1Internal.framework/Versions/A/SwiftASN1Internal
+       libTLE.dylib (94) /usr/lib/libTLE.dylib
+       com.apple.FeatureFlagsSupport (1.0 - 111) /System/Library/PrivateFrameworks/FeatureFlagsSupport.framework/Versions/A/FeatureFlagsSupport
+       libobjcMsgSend9.dylib (973.1) /usr/lib/objc/libobjcMsgSend9.dylib
+       libate.dylib (3.0.11) /usr/lib/libate.dylib
+       libobjcMsgSend10.dylib (973.1) /usr/lib/objc/libobjcMsgSend10.dylib
+       com.apple.AFKUser (1) /System/Library/PrivateFrameworks/AFKUser.framework/Versions/A/AFKUser
+       com.apple.SILManager (68.8.4 - 68.8.4) /System/Library/PrivateFrameworks/SILManager.framework/Versions/A/SILManager
+       com.apple.ProDisplayLibrary (11.1.2 - 11.1.2) /System/Library/PrivateFrameworks/ProDisplayLibrary.framework/Versions/A/ProDisplayLibrary
+       com.apple.BackBoardHIDEventFoundation (1.0 - 1) /System/Library/PrivateFrameworks/BackBoardHIDEventFoundation.framework/Versions/A/BackBoardHIDEventFoundation
+       libamsupport.dylib (475.40.7) /usr/lib/libamsupport.dylib
+       libswift_DarwinFoundation1.dylib (428.40.1) /usr/lib/swift/libswift_DarwinFoundation1.dylib
+       com.apple.APFS (3288.41.1 - 3288.41.1) /System/Library/PrivateFrameworks/APFS.framework/Versions/A/APFS
+       com.apple.LightweightCodeRequirements (1.0 - 1) /System/Library/Frameworks/LightweightCodeRequirements.framework/Versions/A/LightweightCodeRequirements
+       libswiftCompression.dylib (18) /usr/lib/swift/libswiftCompression.dylib
+       libmis.dylib (487.0.2) /usr/lib/libmis.dylib
+       libcrypto.46.dylib (111.41.2) /usr/lib/libcrypto.46.dylib
+       libpartition2_dynamic.dylib (3696.40.14.0.1) /usr/lib/libpartition2_dynamic.dylib
+       libcoretls.dylib (189.40.2) /usr/lib/libcoretls.dylib
+       libobjcMsgSend11.dylib (973.1) /usr/lib/objc/libobjcMsgSend11.dylib
+       libswiftQuartzCore.dylib (5) /usr/lib/swift/libswiftQuartzCore.dylib
+       com.apple.SampleAnalysis (1.0 - 441) /System/Library/PrivateFrameworks/SampleAnalysis.framework/Versions/A/SampleAnalysis
+       libxar.1.dylib (516.40.4) /usr/lib/libxar.1.dylib
+       libbsm.0.dylib (91.40.2) /usr/lib/libbsm.0.dylib
+       libutil.dylib (78) /usr/lib/libutil.dylib
+       com.apple.AppleDeviceQuerySupport (1.0 - 459.40.2) /System/Library/PrivateFrameworks/AppleDeviceQuerySupport.framework/Versions/A/AppleDeviceQuerySupport
+       com.apple.tightbeam (1.0 - 631.40.4) /System/Library/PrivateFrameworks/Tightbeam.framework/Versions/A/Tightbeam
+       libswiftCoreMIDI.dylib (6) /usr/lib/swift/libswiftCoreMIDI.dylib
+       libswiftCoreAudio.dylib (482.208) /usr/lib/swift/libswiftCoreAudio.dylib
+       com.apple.PoirotSQLite (1.0 - 1) /System/Library/PrivateFrameworks/PoirotSQLite.framework/Versions/A/PoirotSQLite
+       libhvf.dylib (14) /usr/lib/libhvf.dylib
+       libobjcMsgSend12.dylib (973.1) /usr/lib/objc/libobjcMsgSend12.dylib
+       com.apple.DictionaryServices (1.2 - 383.8) /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/DictionaryServices.framework/Versions/A/DictionaryServices
+       libobjcMsgSend13.dylib (973.1) /usr/lib/objc/libobjcMsgSend13.dylib
+       com.apple.signpost.SignpostSupport (1.205 - 205) /System/Library/PrivateFrameworks/SignpostSupport.framework/Versions/A/SignpostSupport
+       libswiftDarwin.dylib (428.40.1) /usr/lib/swift/libswiftDarwin.dylib
+       libobjcMsgSend14.dylib (973.1) /usr/lib/objc/libobjcMsgSend14.dylib
+       com.apple.HIDDisplay (1.0 - 1) /System/Library/PrivateFrameworks/HIDDisplay.framework/Versions/A/HIDDisplay
+       com.apple.MetalPerformanceShaders.MPSRayIntersector (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSRayIntersector.framework/Versions/A/MPSRayIntersector
+       libLinearAlgebra.dylib (1617.40.9) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLinearAlgebra.dylib
+       com.apple.private.AppleMobileFileIntegrity-fmk (1.0 - 1) /System/Library/PrivateFrameworks/AppleMobileFileIntegrity.framework/Versions/A/AppleMobileFileIntegrity
+       com.apple.perfdata (1.0 - 135.40.4) /System/Library/PrivateFrameworks/perfdata.framework/Versions/A/perfdata
+       com.apple.MobileSystemServices (1.0 - 1) /System/Library/PrivateFrameworks/MobileSystemServices.framework/Versions/A/MobileSystemServices
+       com.apple.ASEProcessing (1.59.0 - 1.59.0) /System/Library/PrivateFrameworks/ASEProcessing.framework/Versions/A/ASEProcessing
+       libReverseProxyDevice.dylib (114.40.2) /usr/lib/libReverseProxyDevice.dylib
+       com.apple.MetalPerformanceShaders.MPSNDArray (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNDArray.framework/Versions/A/MPSNDArray
+       com.apple.MPSHost (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSHost.framework/Versions/A/MPSHost
+       com.apple.gpusw.MetalTools (1.0 - 1) /System/Library/PrivateFrameworks/MetalTools.framework/Versions/A/MetalTools
+       com.apple.OSLog (1.0 - 1966.40.15.0.2) /System/Library/Frameworks/OSLog.framework/Versions/A/OSLog
+       com.apple.kperf (1.0 - 1) /System/Library/PrivateFrameworks/kperf.framework/Versions/A/kperf
+       libresolv.9.dylib (99) /usr/lib/libresolv.9.dylib
+       libobjcMsgSend15.dylib (973.1) /usr/lib/objc/libobjcMsgSend15.dylib
+       libllvm-flatbuffers.dylib (32023.922.4) /System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/32023/Libraries/libllvm-flatbuffers.dylib
+       libobjcMsgSend16.dylib (973.1) /usr/lib/objc/libobjcMsgSend16.dylib
+       libGLImage.dylib (24.0.2) /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLImage.dylib
+       libxslt.1.dylib (22) /usr/lib/libxslt.1.dylib
+       libobjcMsgSend17.dylib (973.1) /usr/lib/objc/libobjcMsgSend17.dylib
+       com.apple.Kerberos (3.0 - 1) /System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos
+       com.apple.audio.IOKitten (300.1 - 300.1) /System/Library/PrivateFrameworks/IOKitten.framework/Versions/A/IOKitten
+       libobjcMsgSend18.dylib (973.1) /usr/lib/objc/libobjcMsgSend18.dylib
+       libSparseBLAS.dylib (196.0.1) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libSparseBLAS.dylib
+       libiconv.2.dylib (123) /usr/lib/libiconv.2.dylib
+       com.apple.TimeSync (1.0 - 1510.9) /System/Library/PrivateFrameworks/TimeSync.framework/Versions/A/TimeSync
+       com.apple.SearchKit (1.4.2 - 1.4.2) /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SearchKit.framework/Versions/A/SearchKit
+       com.apple.GamePolicyServices (4.1.2) /System/Library/PrivateFrameworks/GamePolicyServices.framework/Versions/A/GamePolicyServices
+       libobjcMsgSend19.dylib (973.1) /usr/lib/objc/libobjcMsgSend19.dylib
+       libAppleArchive.dylib (469.40.4) /usr/lib/libAppleArchive.dylib
+       com.apple.RunningBoard (1.0 - 1084.40.7) /System/Library/PrivateFrameworks/RunningBoard.framework/Versions/A/RunningBoard
+       com.apple.libktrace (1.0 - 706.40.6) /System/Library/PrivateFrameworks/ktrace.framework/Versions/A/ktrace
+       com.apple.GSS (4.0 - 2.0) /System/Library/Frameworks/GSS.framework/Versions/A/GSS
+       com.apple.MediaKit (16 - 944) /System/Library/PrivateFrameworks/MediaKit.framework/Versions/A/MediaKit
+       com.apple.OTSVG (1.0 - 910) /System/Library/PrivateFrameworks/OTSVG.framework/Versions/A/OTSVG
+       com.apple.gpusw.GPURawCounter (35 - 35) /System/Library/PrivateFrameworks/GPURawCounter.framework/Versions/A/GPURawCounter
+       com.apple.MPSFunctions (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSFunctions.framework/Versions/A/MPSFunctions
+       libssl.48.dylib (111.41.2) /usr/lib/libssl.48.dylib
+       com.apple.MetalPerformanceShaders.MPSMatrix (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSMatrix.framework/Versions/A/MPSMatrix
+       com.apple.DiskImagesFramework (710 - 710) /System/Library/PrivateFrameworks/DiskImages.framework/Versions/A/DiskImages
+       com.apple.GraphVisualizer (1.0 - 310) /System/Library/PrivateFrameworks/GraphVisualizer.framework/Versions/A/GraphVisualizer
+       com.apple.MPSBenchmarkLoop (1.0 - 130.1.4) /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSBenchmarkLoop.framework/Versions/A/MPSBenchmarkLoop
+       com.apple.Accelerate (1.11 - Accelerate 1.11) /System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate
+       libQuadrature.dylib (10) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libQuadrature.dylib
+       libSparse.dylib (196.0.1) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libSparse.dylib
+       libvMisc.dylib (1155) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvMisc.dylib
+       com.apple.Accelerate.vecLib (3.11 - vecLib 3.11) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/vecLib
+       libobjcMsgSend20.dylib (973.1) /usr/lib/objc/libobjcMsgSend20.dylib
+       libobjcMsgSend21.dylib (973.1) /usr/lib/objc/libobjcMsgSend21.dylib
+       libLAPACK.dylib (1617.40.9) /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib
+       com.apple.CoreServices (1226 - 1226) /System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices
+       com.apple.DiscRecording (9.0.3 - 9030.4.5) /System/Library/Frameworks/DiscRecording.framework/Versions/A/DiscRecording
+       libGIF.dylib (2851.1.8) /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libGIF.dylib
+       libJP2.dylib (2851.1.8) /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libJP2.dylib
+       libJPEG.dylib (2851.1.8) /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libJPEG.dylib
+       libRadiance.dylib (2851.1.8) /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libRadiance.dylib
+       libHeimdalProxy.dylib (88) /System/Library/Frameworks/Kerberos.framework/Versions/A/Libraries/libHeimdalProxy.dylib
+       com.apple.LDAPFramework (2.4.28 - 194.5) /System/Library/Frameworks/LDAP.framework/Versions/A/LDAP
+       libCoreFSCache.dylib (405) /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCoreFSCache.dylib
+       libGLU.dylib (24.0.2) /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLU.dylib
+       libobjcMsgSend22.dylib (973.1) /usr/lib/objc/libobjcMsgSend22.dylib
+       libobjcMsgSend23.dylib (973.1) /usr/lib/objc/libobjcMsgSend23.dylib
+       com.apple.AppleFSCompression (182.40.4 - 1.0) /System/Library/PrivateFrameworks/AppleFSCompression.framework/Versions/A/AppleFSCompression
+       com.apple.AppleMSG (1.0 - 1) /System/Library/PrivateFrameworks/AppleMSG.framework/Versions/A/AppleMSG
+       com.apple.applesauce (1.0 - 17.7) /System/Library/PrivateFrameworks/AppleSauce.framework/Versions/A/AppleSauce
+       com.apple.AppleVAFramework (6.2.10 - 6.2.10) /System/Library/PrivateFrameworks/AppleVA.framework/Versions/A/AppleVA
+       com.apple.BackBoardHIDTouchEventProcessor (1.0 - 1) /System/Library/PrivateFrameworks/BackBoardHIDTouchEventProcessor.framework/Versions/A/BackBoardHIDTouchEventProcessor
+       com.apple.BulkSymbolication (1.441 - 441) /System/Library/PrivateFrameworks/BulkSymbolication.framework/Versions/A/BulkSymbolication
+       com.apple.CMCaptureCore (1.0 - 764.41.11) /System/Library/PrivateFrameworks/CMCaptureCore.framework/Versions/A/CMCaptureCore
+       com.apple.CommonAuth (4.0 - 2.0) /System/Library/PrivateFrameworks/CommonAuth.framework/Versions/A/CommonAuth
+       com.apple.ConfigProfileHelper (18.0 - 1800) /System/Library/PrivateFrameworks/ConfigProfileHelper.framework/Versions/A/ConfigProfileHelper
+       com.apple.ConnectedMode (1.0 - 1) /System/Library/PrivateFrameworks/ConnectedMode.framework/Versions/A/ConnectedMode
+       libobjcMsgSend24.dylib (973.1) /usr/lib/objc/libobjcMsgSend24.dylib
+       libobjcMsgSend25.dylib (973.1) /usr/lib/objc/libobjcMsgSend25.dylib
+       com.apple.DSExternalDisplay (3.1 - 380) /System/Library/PrivateFrameworks/DSExternalDisplay.framework/Versions/A/DSExternalDisplay
+       com.apple.darwinup-framework (1.0 - 348.40.10) /System/Library/PrivateFrameworks/Darwinup.framework/Versions/A/Darwinup
+       com.apple.DynamicPrefetching (1.0 - 4) /System/Library/PrivateFrameworks/DynamicPrefetching.framework/Versions/A/DynamicPrefetching
+       com.apple.FeatureFlags (1.0 - 111) /System/Library/PrivateFrameworks/FeatureFlags.framework/Versions/A/FeatureFlags
+       com.apple.FontServices (1.0 - 1) /System/Library/PrivateFrameworks/FontServices.framework/Versions/A/FontServices
+       libXTFontStaticRegistryData.dylib (353) /System/Library/PrivateFrameworks/FontServices.framework/libXTFontStaticRegistryData.dylib
+       libGPUCompilerUtils.dylib (32023.922.4) /System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/32023/Libraries/libGPUCompilerUtils.dylib
+       com.apple.GPUWrangler (8.1.12 - 8.1.12) /System/Library/PrivateFrameworks/GPUWrangler.framework/Versions/A/GPUWrangler
+       libobjcMsgSend26.dylib (973.1) /usr/lib/objc/libobjcMsgSend26.dylib
+       com.apple.IOPresentment (67 - 67) /System/Library/PrivateFrameworks/IOPresentment.framework/Versions/A/IOPresentment
+       com.apple.MIL (3605.1 - 3605.1.1) /System/Library/PrivateFrameworks/MIL.framework/Versions/A/MIL
+       com.apple.gpusw.MTL3On4 (1.0 - 1) /System/Library/PrivateFrameworks/MTL3On4.framework/Versions/A/MTL3On4
+       libobjcMsgSend27.dylib (973.1) /usr/lib/objc/libobjcMsgSend27.dylib
+       com.apple.sear.NSPredicateSecurityPolicy (1.0 - 1) /System/Library/PrivateFrameworks/NSPredicateSecurityPolicy.framework/Versions/A/NSPredicateSecurityPolicy
+       com.apple.NetAuth (6.2 - 6.2) /System/Library/PrivateFrameworks/NetAuth.framework/Versions/A/NetAuth
+       com.apple.OSEligibility (446.41.1) /System/Library/PrivateFrameworks/OSEligibility.framework/Versions/A/OSEligibility
+       libobjcMsgSend28.dylib (973.1) /usr/lib/objc/libobjcMsgSend28.dylib
+       com.apple.ParsingInternal (0.0.1 - 5027.1.6) /System/Library/PrivateFrameworks/ParsingInternal.framework/Versions/A/ParsingInternal
+       libobjcMsgSend29.dylib (973.1) /usr/lib/objc/libobjcMsgSend29.dylib
+       com.apple.SoftLinking (1.0 - 72) /System/Library/PrivateFrameworks/SoftLinking.framework/Versions/A/SoftLinking
+       com.apple.tailspin.TailspinSymbolication (1.0 - 268) /System/Library/PrivateFrameworks/TailspinSymbolication.framework/Versions/A/TailspinSymbolication
+       libobjcMsgSend30.dylib (973.1) /usr/lib/objc/libobjcMsgSend30.dylib
+       com.apple.TrustEvaluationAgent (2.0 - 40.40.1) /System/Library/PrivateFrameworks/TrustEvaluationAgent.framework/Versions/A/TrustEvaluationAgent
+       com.apple.kperfdata (1.0 - 1) /System/Library/PrivateFrameworks/kperfdata.framework/Versions/A/kperfdata
+       libobjcMsgSend31.dylib (973.1) /usr/lib/objc/libobjcMsgSend31.dylib
+       libobjcMsgSend32.dylib (973.1) /usr/lib/objc/libobjcMsgSend32.dylib
+       libobjcMsgSend33.dylib (973.1) /usr/lib/objc/libobjcMsgSend33.dylib
+       libCRFSuite.dylib (55) /usr/lib/libCRFSuite.dylib
+       libCoreEntitlements.dylib (94) /usr/lib/libCoreEntitlements.dylib
+       libSMC.dylib (40) /usr/lib/libSMC.dylib
+       libSystem.B.dylib (1359.40.3) /usr/lib/libSystem.B.dylib
+       libThaiTokenizer.dylib (28) /usr/lib/libThaiTokenizer.dylib
+       libapple_nghttp2.dylib (43) /usr/lib/libapple_nghttp2.dylib
+       libbz2.1.0.dylib (49) /usr/lib/libbz2.1.0.dylib
+       libcharset.1.dylib (123) /usr/lib/libcharset.1.dylib
+       libcompression.dylib (212.41.1) /usr/lib/libcompression.dylib
+       libcoretls_cfhelpers.dylib (189.40.2) /usr/lib/libcoretls_cfhelpers.dylib
+       libcurl.4.dylib (168.40.2) /usr/lib/libcurl.4.dylib
+       libdscsym.dylib (441) /usr/lib/libdscsym.dylib
+       libexpat.1.dylib (49) /usr/lib/libexpat.1.dylib
+       libfakelink.dylib (5) /usr/lib/libfakelink.dylib
+       libheimdal-asn1.dylib (725.40.6) /usr/lib/libheimdal-asn1.dylib
+       liblzma.5.dylib (21) /usr/lib/liblzma.5.dylib
+       libmecab.dylib (1160.1.5) /usr/lib/libmecab.dylib
+       libsasl2.2.dylib (219) /usr/lib/libsasl2.2.dylib
+       libswiftPrespecialized.dylib (0) /usr/lib/libswiftPrespecialized.dylib
+       libz.1.dylib (105) /usr/lib/libz.1.dylib
+       libswiftAppleArchive.dylib (469.40.4) /usr/lib/swift/libswiftAppleArchive.dylib
+       libswiftIOKit.dylib (1) /usr/lib/swift/libswiftIOKit.dylib
+       libswiftMetal.dylib (383.1) /usr/lib/swift/libswiftMetal.dylib
+       libswiftOSLog.dylib (10) /usr/lib/swift/libswiftOSLog.dylib
+       libswift_Builtin_float.dylib (6.4.2.1.9) /usr/lib/swift/libswift_Builtin_float.dylib
+       libswift_DarwinFoundation2.dylib (428.40.1) /usr/lib/swift/libswift_DarwinFoundation2.dylib
+       libswift_DarwinFoundation3.dylib (428.40.1) /usr/lib/swift/libswift_DarwinFoundation3.dylib
+       libswiftsimd.dylib (25) /usr/lib/swift/libswiftsimd.dylib
+       libcache.dylib (95) /usr/lib/system/libcache.dylib
+       libcommonCrypto.dylib (600041.40.3) /usr/lib/system/libcommonCrypto.dylib
+       libcompiler_rt.dylib (103.4) /usr/lib/system/libcompiler_rt.dylib
+       libkeymgr.dylib (31) /usr/lib/system/libkeymgr.dylib
+       libkxld.dylib (13432.41.4) /usr/lib/system/libkxld.dylib
+       libmacho.dylib (27104) /usr/lib/system/libmacho.dylib
+       libremovefile.dylib (96.40.3) /usr/lib/system/libremovefile.dylib
+       libsystem_collections.dylib (1786.40.6) /usr/lib/system/libsystem_collections.dylib
+       libsystem_darwindirectory.dylib (129.0.1) /usr/lib/system/libsystem_darwindirectory.dylib
+       libsystem_eligibility.dylib (446.41.1) /usr/lib/system/libsystem_eligibility.dylib
+       libsystem_m.dylib (3326.40.2) /usr/lib/system/libsystem_m.dylib
+       libsystem_sanitizers.dylib (32) /usr/lib/system/libsystem_sanitizers.dylib
+       libsystem_secinit.dylib (182.40.2) /usr/lib/system/libsystem_secinit.dylib
+       libsystem_trial.dylib (511.1.2) /usr/lib/system/libsystem_trial.dylib
+       libunwind.dylib (2200.5) /usr/lib/system/libunwind.dylib
+       libobjcMsgSend34.dylib (973.1) /usr/lib/objc/libobjcMsgSend34.dylib
+       libobjcMsgSend35.dylib (973.1) /usr/lib/objc/libobjcMsgSend35.dylib
